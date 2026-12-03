@@ -349,13 +349,25 @@
     }
   });
 
-  // Mise à l'échelle 1920×1080 → taille réelle de l'écran
+  // Mise à l'échelle 1920×1080 → taille réelle de l'écran.
+  // Recalculée régulièrement : sur certaines TV, la taille de la WebView n'est connue qu'après le chargement.
+  var lastFit = '';
   function fit() {
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var de = document.documentElement;
+    var w = de.clientWidth || window.innerWidth;
+    var h = de.clientHeight || window.innerHeight;
+    if (!w || !h) return;
+    var key = w + 'x' + h;
+    if (key === lastFit) return;
+    lastFit = key;
+    var s = Math.min(w / 1920, h / 1080);
     var st = document.getElementById('stage');
     st.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    window.scrollTo(0, 0);
   }
   window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  setInterval(fit, 1000);
   fit();
 
   // ================================================================ Démarrage
