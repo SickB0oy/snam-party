@@ -1,6 +1,7 @@
 """Test de bout en bout : 1 écran TV + 3 téléphones simulés qui jouent une partie complète (mode ?fast).
 Usage : lancer tools/run-dev.sh puis  python3 tools/e2e_test.py
 """
+import os
 import random
 import sys
 import time
@@ -29,45 +30,42 @@ def bot(page, i, tv, state):
             return "join"
         if page.locator("#all").count():
             if state.get("start_ok"):
-                page.click("#all")
+                queue = state.get("queue")
+                if queue:
+                    g = queue.pop(0)
+                    page.click(f'[data-g="{g}"]')
+                elif queue is None:
+                    page.click("#all")
+                else:
+                    state["done"] = True
+                    return "lobby"
                 return "start"
             return "lobby"
-        if page.locator(".ans").count():
-            if random.random() < 0.6:
-                page.locator(".ans").nth(random.randint(0, 3)).click()
-            return "quiz"
-        if page.locator(".pad canvas").count():
-            box = page.locator(".pad canvas").bounding_box()
-            x, y = box["x"] + box["width"] * random.random(), box["y"] + box["height"] * random.random()
-            page.mouse.move(x, y)
-            page.mouse.down()
-            for k in range(8):
-                page.mouse.move(x + 15 * k, y + 10 * (k % 3), steps=2)
-            page.mouse.up()
-            return "draw"
-        if page.locator("#gi").count():
-            word = tv.evaluate("SP.ctx && SP.ctx.state && SP.ctx.state.word || ''")
-            guess = word if random.random() < 0.35 else random.choice(["chat", "maison", "truc", word[:-1] + "x" if word else "x"])
-            page.fill("#gi", guess)
-            page.press("#gi", "Enter")
-            return "guess"
+        if page.locator(".cbtn").count():
+            btns = page.locator(".cbtn:not(.dim)")
+            n = btns.count()
+            if n and random.random() < 0.7:
+                btns.nth(random.randint(0, n - 1)).click(timeout=2000)
+            return "buttons"
+        if page.locator(".pcell").count():
+            for _ in range(5):
+                page.locator(".pcell").nth(random.randint(0, 39)).click(timeout=2000)
+            return "paint"
         if page.locator(".tapbtn").count():
             for _ in range(6):
                 page.locator(".tapbtn").nth(0).click()
                 page.locator(".tapbtn").nth(1).click()
             return "tap"
-        if page.locator("#hit").count():
-            if random.random() < 0.5:
-                page.click("#hit")
-            return "reflex"
         if page.locator("#b").count():
             for _ in range(3):
-                page.click("#b")
+                page.click("#b", timeout=2000)
             return "bomb"
         if page.locator("#skip").count() and random.random() < 0.3:
             page.click("#skip")
             return "skip"
         if page.locator("#again").count():
+            if state.get("queue"):
+                page.click("#again")
             return "final"
     except Exception as e:  # l'écran a changé pendant l'action
         return "race:" + str(e)[:60]
@@ -93,11 +91,11 @@ with sync_playwright() as p:
     time.sleep(1.2)
     phones[0].screenshot(path=f"{OUT}/02_phone_join.png")
 
-    state = {}
+    state = {"queue": os.environ["GAMES"].split(",") if os.environ.get("GAMES") else None}
     seen = {}
     shots = {}
     t0 = time.time()
-    while time.time() - t0 < 240:
+    while time.time() - t0 < 420:
         for i, pg in enumerate(phones):
             a = bot(pg, i, tv, state)
             seen[a] = seen.get(a, 0) + 1
@@ -117,13 +115,13 @@ with sync_playwright() as p:
                 name = key.replace(":", "_") + f"_{n}"
                 tv.screenshot(path=f"{OUT}/tv_{name}.png")
                 phones[1].screenshot(path=f"{OUT}/ph_{name}.png")
-                if "draw" in key:
+                if "paint" in key or "tug" in key:
                     for pg in phones:
-                        if pg.locator(".pad canvas").count():
-                            pg.screenshot(path=f"{OUT}/ph_drawer_{n}.png")
+                        if pg.locator(".pcell").count() or pg.locator(".tapbtn").count():
+                            pg.screenshot(path=f"{OUT}/ph_team_{key.split(':')[1]}_{n}.png")
                 shots[key] = n + 1
                 state["last_" + key] = time.time()
-        if tvstate == "final:":
+        if tvstate == "final:" and not state.get("queue"):
             time.sleep(2.5)
             tv.screenshot(path=f"{OUT}/99_final.png")
             phones[0].screenshot(path=f"{OUT}/99_phone_final.png")

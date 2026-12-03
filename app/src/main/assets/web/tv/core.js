@@ -5,7 +5,7 @@
   SP.fast = /[?&]fast/.test(location.search);           // ?fast : timers accélérés (tests)
   SP.T = function (ms) { return SP.fast ? Math.round(ms * 0.25) : ms; };
 
-  SP.COLORS = ['#ff2a6d', '#05d9e8', '#ffe45e', '#01ffc3', '#b967ff', '#ff9e3d', '#4d7cff', '#b6ff3b'];
+  SP.COLORS = ['#ff4d5e', '#3d8bff', '#ffd23f', '#3ddc84', '#9b6bff', '#ff9a3c', '#ff5fa2', '#2ec5ff'];
   SP.AVATARS = ['👾', '🤖', '👽', '🦊', '🐱', '🐸', '🦄', '💀', '🐙', '🦖', '🐼', '👻', '🐯', '🦉', '🍕', '🌵'];
   SP.MAX_PLAYERS = 8;
   SP.COINS = [10, 6, 4, 2, 2, 2, 2, 2];
@@ -14,7 +14,6 @@
   SP.order = [];     // ordre d'arrivée
   SP.lastScreen = {};
   SP.games = SP.games || {};
-  SP.data = { questions: [], words: [] };
 
   // ------------------------------------------------------------ Outils
   SP.$ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -207,17 +206,6 @@
       }
     }
     stepFn();
-  };
-
-  // ------------------------------------------------------------ Données
-  SP.loadData = function () {
-    function get(url) {
-      return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return []; });
-    }
-    return Promise.all([get('../shared/questions.json'), get('../shared/words.json')]).then(function (res) {
-      SP.data.questions = res[0] || [];
-      SP.data.words = res[1] || [];
-    });
   };
 
   /** Rangs avec égalités : scores {id: n} (plus grand = mieux) → [{id, score, rank}] */

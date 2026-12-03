@@ -1,18 +1,26 @@
-# 🌆 Snam Party
+# 🎉 Snam Party
 
-Party game néon synthwave pour **Android TV** : la TV affiche le jeu, et chaque joueur se sert de **son téléphone comme manette**, sans rien installer.
+Party game façon « soirée jeux » pour **Android TV** : la TV affiche le jeu, et chaque joueur utilise **son téléphone comme manette**, sans rien installer.
 
-## Mini-jeux (V1)
+## Mini-jeux
+
+Mécaniques inspirées des grands classiques des party games, dans un univers original.
 
 | | Jeu | Principe |
 |---|---|---|
-| 🧠 | **Quiz Néon** | 7 questions, 4 réponses : plus tu réponds vite, plus tu marques |
-| 🎨 | **Dessine-moi** | Un joueur dessine sur son téléphone, les autres devinent (2 joueurs min.) |
-| 🏁 | **Turbo Tap** | Course en tapant alternativement GAUCHE / DROITE |
-| ⚡ | **Réflexes** | Touche ton téléphone dès que le cercle devient vert, sans faux départ |
-| 💣 | **Bombe Néon** | Patate chaude : tape sur la bombe pour la refiler avant l'explosion (2 joueurs min.) |
+| 🧨 | **Détonateur** | Chacun son tour choisit un détonateur ; l'un d'eux est piégé. Le dernier survivant gagne (2 joueurs min.) |
+| 🤖 | **Le Robot a dit** | Lever le bon drapeau selon l'ordre, malgré les pièges du robot |
+| ⭕ | **Saute-corde** | Sauter au bon moment, la corde accélère |
+| 🟪 | **Plateformes** | Rejoindre la couleur annoncée : lis le MOT, pas sa couleur ! |
+| 👻 | **Regarde ailleurs** | Choisir une direction différente de celle du fantôme |
+| 🏁 | **Course turbo** | Taper GAUCHE / DROITE en alternance pour avancer |
+| 💣 | **Bombe surprise** | Patate chaude : refiler la bombe avant l'explosion (2 joueurs min.) |
+| 🪢 | **Tir à la corde** 👥 | En équipes : tapez pour tirer la corde dans votre camp |
+| 🎨 | **Guerre des couleurs** 👥 | En équipes : peignez le plus de cases à votre couleur |
 
+Les jeux 👥 se jouent en deux équipes tirées au hasard (moitié/moitié, parfois 1 contre 3).
 Chaque mini-jeu rapporte des pièces 🪙 (10 / 6 / 4 / 2). Le meilleur total gagne la soirée.
+Le chef 👑 choisit une **partie rapide** (5 jeux, dont 1 en équipes), une **grande partie** (tous les jeux) ou un jeu précis.
 
 ## Installer l'APK sur la TV
 
@@ -44,18 +52,12 @@ L'APK est toujours signé avec la même clé (`app/snam-debug.keystore`). Une no
 
 Jusqu'à 8 joueurs. Un joueur qui recharge sa page ou perd le Wi-Fi retrouve sa place et ses points.
 
-## Personnaliser
-
-- **Questions du quiz** : `app/src/main/assets/web/shared/questions.json`
-  (`c` = index de la bonne réponse, à partir de 0).
-- **Mots à dessiner** : `app/src/main/assets/web/shared/words.json`
-
 ## Comment c'est fait
 
 - `MainActivity.java` lance un petit serveur HTTP + WebSocket (`PartyServer.java`, sans dépendance) sur le port 8080, puis affiche l'écran TV dans une WebView plein écran.
 - `assets/web/tv/` contient l'écran TV, avec toute la logique de jeu (un fichier par mini-jeu dans `games/`).
 - `assets/web/phone/` contient la manette, servie aux téléphones par la TV elle-même.
-- Les sons et la musique synthwave sont générés en direct (Web Audio) : il n'y a aucun fichier audio.
+- Les bruitages sont générés en direct (Web Audio). La musique (`shared/music.ogg`) est fabriquée par `tools/music/music.js` puis pré-enregistrée avec `tools/music/render_loop.py`, pour ne rien calculer pendant le jeu.
 
 ### Ajouter un mini-jeu
 

@@ -6,7 +6,7 @@
   SP.playlist = [];
   SP.round = 0;
   SP.info = { url: location.origin + '/' };
-  var GAME_ORDER = ['quiz', 'draw', 'tap', 'reflex', 'bomb'];
+  var GAME_ORDER = ['detonator', 'robot', 'rope', 'platforms', 'lookaway', 'tap', 'bomb', 'tug', 'paint'];
   var lobbyRemoveTimers = {};
   var flowTimer = null;
 
@@ -16,7 +16,7 @@
   function gamesList() {
     return GAME_ORDER.map(function (id) {
       var g = SP.games[id];
-      return { id: id, name: g.name, icon: g.icon, min: g.minPlayers || 1 };
+      return { id: id, name: g.name, icon: g.icon, min: g.minPlayers || 1, team: !!g.teams };
     });
   }
 
@@ -29,7 +29,7 @@
     SP.state = 'lobby';
     SP.ctx = null;
     document.body.classList.remove('ingame');
-    SP.sfx.music(true, 0.55, 'lobby');
+    SP.sfx.music(true, 0.7, 'lobby');
     renderLobby();
     SP.screenAll(lobbyScreen);
   }
@@ -84,7 +84,7 @@
     c.width = px; c.height = px;
     var g = c.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, px, px);
-    g.fillStyle = '#0b0221';
+    g.fillStyle = '#1e2a5a';
     for (var r = 0; r < n; r++) for (var col = 0; col < n; col++) {
       if (q.isDark(r, col)) g.fillRect((col + quiet) * cell, (r + quiet) * cell, cell, cell);
     }
@@ -97,7 +97,16 @@
     if (SP.state !== 'lobby') return;
     var connected = SP.list(true).length;
     if (connected < 1) return;
-    var list = choice && SP.games[choice] ? [choice] : SP.shuffle(GAME_ORDER);
+    var list;
+    if (choice && SP.games[choice]) list = [choice];
+    else if (choice === 'all') list = SP.shuffle(GAME_ORDER);
+    else {
+      // Partie rapide : 5 jeux au hasard, dont au moins un jeu d'équipe s'il y a assez de joueurs
+      var solo = GAME_ORDER.filter(function (id) { return !SP.games[id].teams; });
+      var team = GAME_ORDER.filter(function (id) { return SP.games[id].teams; });
+      list = connected >= 2 ? SP.shuffle(solo).slice(0, 4).concat([SP.pick(team)]) : SP.shuffle(solo).slice(0, 5);
+      list = SP.shuffle(list);
+    }
     SP.playlist = list;
     SP.round = 0;
     SP.list().forEach(function (p) { p.coins = 0; });
@@ -119,10 +128,26 @@
     showIntro(g, ids);
   }
 
+  /** Équipes aléatoires : moitié / moitié, parfois 1 contre 3 à 4 joueurs. */
+  function makeTeams(ids) {
+    var sh = SP.shuffle(ids), n = sh.length;
+    var sizeA = (n === 4 && Math.random() < 0.3) ? 1 : Math.floor(n / 2);
+    return [
+      { key: 'A', name: 'Équipe ROUGE', color: '#ff4d5e', ids: sh.slice(0, sizeA) },
+      { key: 'B', name: 'Équipe BLEUE', color: '#3d8bff', ids: sh.slice(sizeA) }
+    ];
+  }
+  function teamOf(teams, id) {
+    if (!teams) return null;
+    return teams[0].ids.indexOf(id) >= 0 ? teams[0] : teams[1];
+  }
+
   function showIntro(g, ids) {
     SP.state = 'intro';
+    var teams = g.teams ? makeTeams(ids) : null;
+    SP.introTeams = teams;
     document.body.classList.add('ingame');
-    SP.sfx.music(true, 0.5, 'game');
+    SP.sfx.music(true, 0.6, 'game');
     SP.sfx.whoosh();
     var dur = SP.T(9000);
     SP.view().innerHTML =
@@ -131,12 +156,18 @@
       '  <div class="intro-icon">' + g.icon + '</div>' +
       '  <div class="intro-name title-font neon">' + SP.esc(g.name) + '</div>' +
       '  <div class="intro-rules panel">' + g.rules.map(function (r) { return '<div class="rule">▸ ' + r + '</div>'; }).join('') + '</div>' +
+      (teams ? '<div class="teams">' + teams.map(function (t) {
+        return '<div class="team panel" style="--c:' + t.color + '"><div class="team-name title-font neon" style="--c:' + t.color + '">' + t.name + '</div>' +
+          '<div class="team-players">' + t.ids.map(function (id) { return SP.avatarHtml(SP.players[id], 70); }).join('') + '</div></div>';
+      }).join('<div class="vs title-font neon" style="--c:var(--yellow)">VS</div>') + '</div>' : '') +
       '  <div class="intro-bar"><i style="transition-duration:' + dur + 'ms"></i></div>' +
       '</div>';
     var bar = SP.$('.intro-bar i');
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = '0%'; }); });
     SP.screenAll(function (p) {
-      return { s: 'intro', name: g.name, icon: g.icon, color: g.color, text: g.phoneRules, vip: p.vip };
+      var t = teamOf(teams, p.id);
+      return { s: 'intro', name: g.name, icon: g.icon, color: g.color, text: g.phoneRules, vip: p.vip,
+        team: t ? { name: t.name, color: t.color, mates: t.ids.filter(function (x) { return x !== p.id; }).map(function (x) { return SP.players[x].name; }) } : null };
     });
     setFlowTimer(function () { launchGame(g, ids); }, dur);
   }
@@ -147,10 +178,12 @@
     // Garde uniquement les joueurs encore là
     ids = ids.filter(function (id) { return SP.players[id]; });
     SP.state = 'game';
-    SP.sfx.music(true, 0.38, 'game');
+    SP.sfx.music(true, 0.45, 'game');
     var timers = [];
     var ctx = {
       game: g, ids: ids, alive: true, state: {},
+      teams: null,
+      teamOf: function (id) { return teamOf(ctx.teams, id); },
       p: function (id) { return SP.players[id]; },
       players: function () { return ids.map(function (id) { return SP.players[id]; }).filter(Boolean); },
       connectedIds: function () { return ids.filter(function (id) { return SP.players[id] && SP.players[id].connected; }); },
@@ -182,6 +215,13 @@
         showResults(g, scores, labels || {});
       }
     };
+    if (g.teams) {
+      var teams = SP.introTeams || makeTeams(ids);
+      // Retire les absents ; si une équipe est vide, on refait les équipes
+      teams.forEach(function (t) { t.ids = t.ids.filter(function (id) { return ids.indexOf(id) >= 0; }); });
+      if (!teams[0].ids.length || !teams[1].ids.length) teams = makeTeams(ids);
+      ctx.teams = teams;
+    }
     SP.ctx = ctx;
     SP.view().innerHTML = '';
     try {
@@ -195,7 +235,7 @@
   function showResults(g, scores, labels) {
     SP.state = 'results';
     SP.ctx = null;
-    SP.sfx.music(true, 0.55, 'lobby');
+    SP.sfx.music(true, 0.7, 'lobby');
     // Les joueurs sans score (partis) sont classés derniers.
     var ranked = SP.rank(scores).filter(function (e) { return SP.players[e.id]; });
     ranked.forEach(function (e) {
@@ -237,7 +277,7 @@
   function showFinal() {
     SP.state = 'final';
     document.body.classList.remove('ingame');
-    SP.sfx.music(true, 0.6, 'lobby');
+    SP.sfx.music(true, 0.75, 'lobby');
     var total = SP.rank(SP.list().reduce(function (o, p) { o[p.id] = p.coins; return o; }, {}));
     var podium = [1, 0, 2].map(function (pos) {
       var e = total[pos];
@@ -376,7 +416,7 @@
       if (info && info.url) SP.info = info;
     }).catch(function () { });
   }
-  Promise.all([SP.loadData(), loadInfo()]).then(function () {
+  Promise.all([loadInfo()]).then(function () {
     SP.renderBar();
     showLobby();
     SP.connect();

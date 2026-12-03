@@ -1,4 +1,4 @@
-/* Snam Party — thème néon synthwave commun (TV + téléphone) */
+/* Snam Party — thème cartoon « soirée jeux » commun (TV + téléphone) */
 @font-face {
   font-family: "Montserrat";
   src: url("fonts/Montserrat.ttf") format("truetype");
@@ -13,127 +13,111 @@
 }
 
 :root {
-  --pink: #ff2a6d;
-  --cyan: #05d9e8;
-  --purple: #b967ff;
-  --yellow: #ffe45e;
-  --orange: #ff9e3d;
-  --green: #01ffc3;
-  --blue: #4d7cff;
-  --lime: #b6ff3b;
-  --red: #ff3b5c;
-  --night: #0b0221;
-  --ink: #f4ecff;
+  /* Couleurs (les anciens noms sont gardés pour les jeux) */
+  --pink: #ff5fa2;
+  --cyan: #2ec5ff;
+  --purple: #9b6bff;
+  --yellow: #ffd23f;
+  --orange: #ff9a3c;
+  --green: #3ddc84;
+  --blue: #3d8bff;
+  --lime: #9be15d;
+  --red: #ff4d5e;
+  --ink: #ffffff;
+  --navy: #1e2a5a;
+  --panel: #2c43b8;
+  --panel2: #22349a;
+  --night: #3fb6ff;
   --c: var(--pink);
 }
 
 * { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0; height: 100%;
-  background: var(--night);
+  background: #3fb6ff;
   color: var(--ink);
   font-family: "Montserrat", "Roboto", "Segoe UI", sans-serif;
   -webkit-tap-highlight-color: transparent;
   overflow: hidden;
 }
 
-/* ---------- Texte néon ---------- */
+/* ---------- Titres cartoon : blanc, contour coloré, ombre portée ---------- */
 .neon {
   color: #fff;
-  text-shadow: 0 0 4px #fff, 0 0 12px var(--c), 0 0 28px var(--c), 0 0 60px var(--c);
+  text-shadow:
+    .05em 0 0 var(--c), -.05em 0 0 var(--c), 0 .05em 0 var(--c), 0 -.05em 0 var(--c),
+    .035em .035em 0 var(--c), -.035em .035em 0 var(--c), .035em -.035em 0 var(--c), -.035em -.035em 0 var(--c),
+    0 .12em 0 var(--navy);
 }
-.neon-outline {
-  color: transparent;
-  -webkit-text-stroke: 2px #fff;
-  text-shadow: 0 0 10px var(--c), 0 0 30px var(--c);
-}
-.flicker { animation: flicker 6s infinite; }
-@keyframes flicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
-  20%, 24%, 55% { opacity: .45; }
-}
-.title-font { font-style: italic; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; }
+.neon-outline { color: #fff; }
+.flicker { animation: wobble 3s ease-in-out infinite; display: inline-block; }
+@keyframes wobble { 0%, 100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.04); } }
+.title-font { font-style: normal; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; }
 
-/* ---------- Panneaux ---------- */
+/* ---------- Panneaux : bleu roi, bord blanc épais, anneau coloré ---------- */
 .panel {
-  background: rgba(14, 3, 38, .78);
-  border: 3px solid var(--c);
-  border-radius: 22px;
-  box-shadow: 0 0 14px var(--c), inset 0 0 14px rgba(255,255,255,.04), inset 0 0 22px var(--c);
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  border: 5px solid #fff;
+  border-radius: 28px;
+  box-shadow: 0 0 0 5px var(--c), 0 12px 0 5px rgba(20, 25, 70, .35);
 }
 
-/* ---------- Décor synthwave ---------- */
+/* ---------- Décor : ciel, soleil, nuages, collines ---------- */
 .bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-.bg .sky {
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, #07011a 0%, #1b0447 40%, #4a0b62 58%, #ff2a6d 61.5%, #12032e 61.6%, #07011a 100%);
-}
-.bg .stars {
-  position: absolute; inset: 0 0 40% 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-    radial-gradient(1px 1px at 28% 32%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 45% 12%, #fff, transparent),
-    radial-gradient(1px 1px at 63% 26%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 78% 9%, #fff, transparent),
-    radial-gradient(1px 1px at 88% 35%, #fff, transparent),
-    radial-gradient(1px 1px at 8% 44%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 92% 52%, #fff, transparent),
-    radial-gradient(1px 1px at 36% 50%, #fff, transparent);
-  opacity: .8;
-}
+.bg .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #2aa7ff 0%, #6fd0ff 50%, #c9f1ff 72%); }
 .bg .sun {
-  position: absolute; left: 50%; top: 61.5%;
-  width: 34vmin; height: 34vmin; transform: translate(-50%, -78%);
+  position: absolute; right: 7%; top: 6%; width: 16vmin; height: 16vmin; border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #fff6b0, #ffd23f 55%, #ffb21f);
+  box-shadow: 0 0 0 1.2vmin rgba(255, 230, 120, .45), 0 0 0 2.6vmin rgba(255, 230, 120, .22);
+}
+.bg .rays {
+  position: absolute; right: calc(7% + 8vmin); top: calc(6% + 8vmin); width: 60vmin; height: 60vmin; margin: -30vmin -30vmin 0 0;
+  background: repeating-conic-gradient(rgba(255,255,255,.16) 0 10deg, transparent 10deg 20deg);
   border-radius: 50%;
-  background: linear-gradient(180deg, #ffe45e 0%, #ff9e3d 40%, #ff2a6d 75%, #b967ff 100%);
-  box-shadow: 0 0 60px rgba(255, 42, 109, .7), 0 0 140px rgba(255, 158, 61, .35);
-  -webkit-mask-image: linear-gradient(180deg, #000 0 48%, transparent 48% 52%, #000 52% 60%, transparent 60% 64%, #000 64% 71%, transparent 71% 76%, #000 76% 82%, transparent 82% 88%, #000 88% 93%, transparent 93%);
-          mask-image: linear-gradient(180deg, #000 0 48%, transparent 48% 52%, #000 52% 60%, transparent 60% 64%, #000 64% 71%, transparent 71% 76%, #000 76% 82%, transparent 82% 88%, #000 88% 93%, transparent 93%);
+  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%);
+          mask-image: radial-gradient(circle, #000 20%, transparent 70%);
+  animation: spin 40s linear infinite;
 }
-.bg .mountains {
-  position: absolute; left: 0; right: 0; top: 49%; height: 13%;
-  background: linear-gradient(180deg, #2a0650, #12032e);
-  clip-path: polygon(0 100%, 0 60%, 7% 30%, 14% 62%, 22% 20%, 31% 70%, 38% 45%, 44% 85%, 56% 85%, 62% 40%, 70% 72%, 78% 18%, 86% 58%, 93% 32%, 100% 66%, 100% 100%);
-  opacity: .95;
+@keyframes spin { to { transform: rotate(360deg); } }
+.bg .cloud {
+  position: absolute; width: 22vmin; height: 7vmin; border-radius: 7vmin; background: #fff;
+  box-shadow: 0 .8vmin 0 rgba(30, 42, 90, .12);
+  animation: drift linear infinite;
 }
-.bg .horizon {
-  position: absolute; left: 0; right: 0; top: 61.5%; height: 3px;
-  background: var(--pink); box-shadow: 0 0 20px var(--pink), 0 0 50px var(--pink);
+.bg .cloud::before, .bg .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+.bg .cloud::before { width: 9vmin; height: 9vmin; left: 3vmin; top: -4.5vmin; }
+.bg .cloud::after { width: 12vmin; height: 12vmin; left: 8vmin; top: -6.5vmin; }
+.bg .cloud.c1 { top: 12%; left: -25%; animation-duration: 70s; }
+.bg .cloud.c2 { top: 26%; left: -25%; animation-duration: 95s; animation-delay: -40s; transform: scale(.7); }
+.bg .cloud.c3 { top: 6%; left: -25%; animation-duration: 120s; animation-delay: -85s; transform: scale(.55); opacity: .9; }
+@keyframes drift { from { left: -30%; } to { left: 110%; } }
+.bg .hills-back {
+  position: absolute; left: -10%; right: -10%; top: 56%; bottom: 0;
+  background:
+    radial-gradient(ellipse 22% 60% at 15% 100%, #7fdc6a 98%, transparent 100%),
+    radial-gradient(ellipse 26% 75% at 48% 100%, #7fdc6a 98%, transparent 100%),
+    radial-gradient(ellipse 22% 55% at 82% 100%, #7fdc6a 98%, transparent 100%);
 }
-.bg .floor {
-  position: absolute; left: -50%; right: -50%; top: 61.5%; bottom: 0;
-  perspective: 300px; perspective-origin: 50% 0%; overflow: hidden;
+.bg .hills-front {
+  position: absolute; left: -10%; right: -10%; top: 68%; bottom: 0;
+  background:
+    radial-gradient(ellipse 30% 70% at 28% 100%, #4cc552 98%, transparent 100%),
+    radial-gradient(ellipse 34% 80% at 75% 100%, #4cc552 98%, transparent 100%);
 }
-.bg .grid {
-  position: absolute; left: 0; right: 0; top: 0; height: 300%;
-  transform-origin: 50% 0;
-  transform: rotateX(72deg);
+.bg .ground {
+  position: absolute; left: 0; right: 0; top: 86%; bottom: 0;
+  background: repeating-linear-gradient(90deg, #39b244 0 60px, #33a63e 60px 120px);
+  border-top: 6px solid #2a8f35;
 }
-.bg .grid::before {
-  content: ""; position: absolute; left: 0; right: 0; top: -80px; bottom: 0;
-  background-image:
-    linear-gradient(rgba(5, 217, 232, .85) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(185, 103, 255, .85) 2px, transparent 2px);
-  background-size: 80px 80px;
-  animation: gridmove 1.4s linear infinite;
-}
-@keyframes gridmove { from { transform: translateY(0); } to { transform: translateY(80px); } }
-.bg .floor::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(11,2,33,.85) 0%, rgba(11,2,33,0) 35%);
-}
-.bg .dim {
-  position: absolute; inset: 0; background: rgba(7, 1, 26, .0); transition: background .6s;
-}
-body.ingame .bg .dim { background: rgba(7, 1, 26, .55); }
+.bg .dim { position: absolute; inset: 0; background: rgba(20, 30, 90, 0); transition: background .6s; }
+body.ingame .bg .dim { background: rgba(20, 30, 90, .35); }
 
-/* ---------- Avatars ---------- */
+/* ---------- Avatars : bord blanc, anneau couleur du joueur ---------- */
 .avatar {
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  border: 4px solid var(--c);
-  background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.18), rgba(14,3,38,.9) 70%);
-  box-shadow: 0 0 12px var(--c), inset 0 0 10px var(--c);
+  border: 4px solid #fff;
+  background: radial-gradient(circle at 50% 35%, #ffffff, #e9f1ff 60%, #c9d8ff);
+  box-shadow: 0 0 0 4px var(--c), 0 6px 0 4px rgba(20, 25, 70, .3);
   line-height: 1;
 }

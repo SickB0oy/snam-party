@@ -84,21 +84,37 @@
       arp([523, 659, 784, 1047, 784, 1047, 1319], 0.12, { type: 'square', vol: 0.15, dur: 0.22 });
       arp([262, 330, 392, 523], 0.24, { type: 'triangle', vol: 0.2, dur: 0.4 });
     },
-    /** Musique : on/off, volume général, humeur ('lobby' = complète, 'game' = plus discrète). */
+    /** Musique : on/off, volume, humeur ('lobby' = pleine, 'game' = plus discrète et étouffée). */
     music: function (on, level, mood) {
       if (!init()) return;
       var target = on ? (level == null ? 0.5 : level) : 0;
       musicGain.gain.cancelScheduledValues(ac.currentTime);
       musicGain.gain.setTargetAtTime(target, ac.currentTime, 0.5);
-      if (on && !musicTimer && window.SPMusic) startMusic();
-      if (engine && mood) engine.setMood(mood);
+      if (on) startMusic();
+      if (mood && musicFilter) {
+        musicFilter.frequency.setTargetAtTime(mood === 'game' ? 1600 : 20000, ac.currentTime, 0.4);
+      }
     }
   };
 
-  // ---- Musique synthwave moderne (voir shared/music.js) ----
-  var engine = null;
+  // ---- Musique : fichier pré-enregistré (shared/music.ogg) joué en boucle, sans calcul pendant le jeu ----
+  var musicFilter = null, musicLoading = false;
   function startMusic() {
-    engine = window.SPMusic.create(ac, musicGain);
-    musicTimer = setInterval(function () { engine.scheduleUntil(ac.currentTime + 0.3); }, 60);
+    if (musicTimer || musicLoading) return;
+    musicLoading = true;
+    fetch('../shared/music.ogg').then(function (r) { return r.arrayBuffer(); }).then(function (data) {
+      return new Promise(function (ok, ko) { ac.decodeAudioData(data, ok, ko); });
+    }).then(function (buf) {
+      musicFilter = ac.createBiquadFilter();
+      musicFilter.type = 'lowpass';
+      musicFilter.frequency.value = 20000;
+      musicFilter.connect(musicGain);
+      var src = ac.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.connect(musicFilter);
+      src.start();
+      musicTimer = src;
+    }).catch(function (e) { musicLoading = false; console.warn('Musique indisponible', e); });
   }
 })();

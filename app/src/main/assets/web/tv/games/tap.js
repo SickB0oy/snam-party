@@ -7,19 +7,19 @@
   SP.style(
     '.tap{position:absolute;inset:0}' +
     '.tap .lanes{position:absolute;left:80px;right:80px;top:160px;bottom:20px;display:flex;flex-direction:column;justify-content:center;gap:14px}' +
-    '.tap .lane{position:relative;height:88px;border-radius:44px;background:rgba(14,3,38,.7);border:2px solid rgba(255,255,255,.08);' +
+    '.tap .lane{position:relative;height:88px;border-radius:44px;background:rgba(44,67,184,.7);border:2px solid rgba(255,255,255,.08);' +
     'box-shadow:inset 0 0 18px rgba(0,0,0,.6)}' +
-    '.tap .lane .trail{position:absolute;left:0;top:50%;height:10px;margin-top:-5px;border-radius:6px;background:linear-gradient(90deg,transparent,var(--c));box-shadow:0 0 14px var(--c);width:0}' +
+    '.tap .lane .trail{position:absolute;left:0;top:50%;height:10px;margin-top:-5px;border-radius:6px;background:linear-gradient(90deg,transparent,var(--c));box-shadow:0 0 0 4px var(--c), 0 8px 0 4px rgba(20,25,70,.3);width:0}' +
     '.tap .lane .runner{position:absolute;left:0;top:6px;transition:transform .12s linear}' +
     '.tap .lane .lname{position:absolute;left:100px;top:22px;font-size:30px;font-weight:800;opacity:.75}' +
-    '.tap .lane .place{position:absolute;right:120px;top:14px;font-size:44px;font-weight:900;color:var(--yellow);text-shadow:0 0 12px var(--orange)}' +
+    '.tap .lane .place{position:absolute;right:120px;top:14px;font-size:44px;font-weight:900;color:var(--yellow);text-shadow: 0 3px 0 rgba(20,25,70,.45)}' +
     '.tap .finish{position:absolute;top:150px;bottom:10px;left:' + (80 + TRACK + 76) + 'px;width:16px;' +
-    'background:repeating-linear-gradient(180deg,#fff 0 16px,#0b0221 16px 32px);box-shadow:0 0 20px #fff;opacity:.9}'
+    'background:repeating-linear-gradient(180deg,#fff 0 16px,#1e2a5a 16px 32px);box-shadow:0 0 20px #fff;opacity:.9}'
   );
 
   var game = SP.games.tap = {
-    id: 'tap', name: 'Turbo Tap', icon: '🏁', color: '#ff9e3d', minPlayers: 1,
-    rules: ['Tape <b>alternativement</b> sur les boutons GAUCHE et DROITE', 'Chaque double-tap fait avancer ton bolide néon', 'Le premier à franchir la ligne d\'arrivée gagne !'],
+    id: 'tap', name: 'Course turbo', icon: '🏁', color: '#ff9e3d', minPlayers: 1,
+    rules: ['Tape <b>alternativement</b> sur les boutons GAUCHE et DROITE', 'Chaque double-tap fait avancer ton bolide', 'Le premier à franchir la ligne d\'arrivée gagne !'],
     phoneRules: 'Tape à toute vitesse sur GAUCHE puis DROITE, en alternant !',
 
     start: function (ctx) {
@@ -33,7 +33,7 @@
       }).join('');
       SP.view().innerHTML =
         '<div class="tap" style="--c:' + game.color + '">' +
-        '<div class="g-head"><div class="tag">Turbo Tap · premier à l\'arrivée !</div>' + SP.timerHtml() + '</div>' +
+        '<div class="g-head"><div class="tag">Course turbo · premier à l\'arrivée !</div>' + SP.timerHtml() + '</div>' +
         '<div class="finish"></div><div class="lanes">' + lanes + '</div></div>';
       SP.$('.timer span').textContent = '30';
       ctx.screenAll({ s: 'msg', icon: '🏁', title: 'Prêt ?', text: 'Les boutons apparaissent au GO !', color: game.color });
