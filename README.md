@@ -26,6 +26,15 @@ Chaque mini-jeu rapporte des pièces 🪙 (10 / 6 / 4 / 2). Le meilleur total ga
 
 L'APK est toujours signé avec la même clé (`app/snam-debug.keystore`). Une nouvelle version s'installe donc par-dessus l'ancienne, sans désinstaller.
 
+## Mises à jour intégrées
+
+À chaque lancement, l'app vérifie s'il existe une version plus récente sur GitHub (le fichier `version.json` de la release `latest`). Si c'est le cas, elle propose **Mettre à jour** : elle télécharge l'APK puis ouvre l'écran d'installation d'Android.
+
+- Pour vérifier à la main : dans le salon, appuie sur **▲ (Haut)** de la télécommande.
+- La première fois, Android demande d'autoriser Snam Party à installer des applications. L'app ouvre directement le bon réglage.
+- Le numéro de version augmente automatiquement à chaque compilation sur GitHub (v1.0.N).
+- Le dépôt doit rester **public** pour que l'app puisse lire les releases.
+
 ## Jouer
 
 1. Lance **Snam Party** sur la TV.

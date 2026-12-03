@@ -68,6 +68,7 @@
       '    <div class="slots">' + slots + '</div>' +
       '    <div class="lobby-hint">' + hint + '</div>' +
       '  </div>' +
+      (window.SnamApp ? '<div class="version">v' + SP.esc(SnamApp.version()) + ' · ▲ Haut : vérifier les mises à jour</div>' : '') +
       '</div>';
     drawQR(document.getElementById('qr'), SP.info.url);
   }
@@ -337,6 +338,7 @@
   // Télécommande TV : OK / Entrée
   window.addEventListener('keydown', function (e) {
     var k = e.key || '';
+    if ((k === 'ArrowUp' || e.keyCode === 38) && SP.state === 'lobby' && window.SnamApp) { SnamApp.checkUpdate(); return; }
     var ok = k === 'Enter' || k === ' ' || e.keyCode === 13 || e.keyCode === 23 || k === 'MediaPlayPause';
     if (!ok) return;
     if (SP.state === 'lobby') startParty();

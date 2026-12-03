@@ -10,8 +10,16 @@ android {
         applicationId 'com.snam.party'
         minSdk 21
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        // Sur GitHub Actions, le numéro de version augmente à chaque compilation (VERSION_CODE = numéro du build).
+        def vc = (System.getenv('VERSION_CODE') ?: '1').toInteger()
+        versionCode vc
+        versionName "1.0.${vc}"
+        // Fichier vérifié au démarrage pour proposer les mises à jour
+        buildConfigField 'String', 'UPDATE_URL', '"https://github.com/SickB0oy/snam-party/releases/download/latest/version.json"'
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     // Clé de signature fixe : l'APK peut être mis à jour sans désinstaller l'ancienne version.

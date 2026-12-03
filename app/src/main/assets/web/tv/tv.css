@@ -148,3 +148,4 @@ body { background: #000; }
 .answered { display: flex; gap: 12px; justify-content: center; }
 .answered > span { transition: opacity .3s, transform .3s; }
 .answered > span.wait { opacity: .25; transform: scale(.85); }
+.version { position: absolute; right: 40px; top: 18px; font-size: 22px; opacity: .55; font-weight: 600; }

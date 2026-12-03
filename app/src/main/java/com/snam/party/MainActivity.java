@@ -11,6 +11,7 @@ import android.os.Looper;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -30,6 +31,7 @@ public class MainActivity extends Activity {
     private static final int PORT = 8080;
 
     private PartyServer server;
+    private Updater updater;
     private WebView webView;
     private final Handler main = new Handler(Looper.getMainLooper());
     private long lastBackPress;
@@ -54,6 +56,29 @@ public class MainActivity extends Activity {
         webView.setFocusableInTouchMode(true);
         setContentView(webView);
         hideSystemUi();
+
+        // Mise à jour intégrée : vérification discrète au démarrage + bouton depuis l'écran TV
+        updater = new Updater(this);
+        webView.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void checkUpdate() {
+                main.post(new Runnable() {
+                    public void run() {
+                        updater.check(false);
+                    }
+                });
+            }
+
+            @JavascriptInterface
+            public String version() {
+                return BuildConfig.VERSION_NAME;
+            }
+        }, "SnamApp");
+        main.postDelayed(new Runnable() {
+            public void run() {
+                updater.check(true);
+            }
+        }, 4000);
 
         final AssetManager am = getAssets();
         new Thread(new Runnable() {
@@ -120,6 +145,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (webView != null) webView.onResume();
+        if (updater != null) updater.onResume();
     }
 
     @Override

@@ -23,11 +23,24 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Compiler l'APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon --stacktrace
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/snam-party.apk
+          # Fichier lu par l'app pour proposer la mise à jour
+          python3 - <<'PY'
+          import json, os, subprocess
+          vc = int(os.environ["VERSION_CODE"])
+          msg = subprocess.check_output(["git", "log", "-1", "--pretty=%s"], text=True).strip()[:200]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          data = {"versionCode": vc, "versionName": f"1.0.{vc}", "notes": msg,
+                  "apk": f"https://github.com/{repo}/releases/download/latest/snam-party.apk"}
+          json.dump(data, open("dist/version.json", "w"), ensure_ascii=False)
+          PY
+          cat dist/version.json
 
       - name: Envoyer l'APK (onglet Actions)
         uses: actions/upload-artifact@v4
@@ -41,7 +54,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest dist/snam-party.apk \
-            --title "Snam Party (dernière version)" \
+          gh release create latest dist/snam-party.apk dist/version.json \
+            --title "Snam Party v1.0.${{ github.run_number }}" \
             --notes "APK compilé automatiquement depuis le commit ${GITHUB_SHA::7}. Télécharge snam-party.apk et installe-le sur ta TV Android." \
             --target "$GITHUB_SHA" --prerelease
