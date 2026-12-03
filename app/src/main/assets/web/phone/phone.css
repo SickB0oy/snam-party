@@ -20,14 +20,14 @@ body.ingame .bg .dim { background: rgba(10,6,20,.25); }
 }
 .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; width: 100%; }
 .big-icon { font-size: 92px; line-height: 1; filter: drop-shadow(0 14px 30px rgba(0,0,0,.55)); }
-.h1 { font-size: 34px; font-weight: 900; font-style: italic; text-transform: uppercase; }
+.h1 { font-size: 34px; font-weight: 900; font-style: normal; text-transform: uppercase; }
 .sub { font-size: 18px; opacity: .9; max-width: 360px; line-height: 1.4; }
 .label { font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; opacity: .7; margin: 16px 0 8px; align-self: flex-start; }
 
 /* ---------- Boutons ---------- */
 .btn {
   appearance: none; border: 3px solid var(--c, var(--pink)); color: #fff; background: rgba(12,10,22,.85);
-  font: inherit; font-weight: 900; font-size: 22px; font-style: italic; text-transform: uppercase; letter-spacing: .04em;
+  font: inherit; font-weight: 900; font-size: 22px; font-style: normal; text-transform: uppercase; letter-spacing: .04em;
   padding: 16px 20px; border-radius: 16px; width: 100%; max-width: 420px;
   box-shadow: 0 0 14px var(--c, var(--pink)), inset 0 0 14px var(--c, var(--pink));
   text-shadow: 0 3px 0 rgba(0,0,0,.45);
@@ -75,7 +75,7 @@ input.text {
 
 /* ---------- Dessin ---------- */
 .word { font-size: 15px; opacity: .8; }
-.word b { display: block; font-size: 32px; font-style: italic; text-transform: uppercase; color: var(--yellow); text-shadow: 0 3px 0 rgba(0,0,0,.45); }
+.word b { display: block; font-size: 32px; font-style: normal; text-transform: uppercase; color: var(--yellow); text-shadow: 0 3px 0 rgba(0,0,0,.45); }
 .pad {
   width: 100%; max-width: 520px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; touch-action: none;
   background: #2c43b8; border: 3px solid var(--cyan); box-shadow: 0 0 14px var(--cyan); margin: 10px 0;
@@ -95,7 +95,7 @@ input.text {
 .tapbtn {
   flex: 1; border-radius: 24px; border: 2px solid rgba(255,255,255,.22); background: rgba(12,10,22,.85);
   box-shadow: 0 14px 30px rgba(0,0,0,.55), inset 0 -6px 0 rgba(0,0,0,.15); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; font-style: italic;
+  display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; font-style: normal;
   touch-action: none;
 }
 .tapbtn.next { animation: glow .5s infinite alternate; }
@@ -108,7 +108,7 @@ input.text {
 .reflexbtn {
   width: min(78vw, 360px); aspect-ratio: 1; border-radius: 50%; border: 8px solid var(--green);
   background: rgba(12,10,22,.85); box-shadow: 0 0 30px var(--green), inset 0 0 40px var(--green);
-  color: #fff; font: inherit; font-size: 34px; font-weight: 900; font-style: italic; touch-action: none;
+  color: #fff; font: inherit; font-size: 34px; font-weight: 900; font-style: normal; touch-action: none;
 }
 .reflexbtn:active { background: var(--green); color: #1e2a5a; }
 
@@ -140,81 +140,39 @@ input.text {
 .ptoast { padding: 10px 20px; border-radius: 30px; background: rgba(12,10,22,.95); border: 2px solid var(--yellow); box-shadow: 0 0 14px var(--yellow); font-weight: 800; animation: pop .25s ease-out; }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* ---------- Thème cartoon ---------- */
-#app { text-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
-.btn { border-color: #fff; background: var(--c, var(--pink)); text-shadow: 0 2px 0 rgba(0,0,0,.5);
-  box-shadow: 0 0 0 4px var(--c, var(--pink)), 0 8px 0 4px rgba(0,0,0,.35); font-style: normal; }
-.btn:active { transform: translateY(5px); box-shadow: 0 0 0 4px var(--c, var(--pink)), 0 3px 0 4px rgba(0,0,0,.35); color: #fff; }
-input.text { border-color: #fff; box-shadow: 0 0 0 4px var(--cyan), 0 6px 0 4px rgba(0,0,0,.3); background: #fff; color: var(--navy); text-shadow: none; }
-.pick { background: rgba(255,255,255,.85); border: 2px solid rgba(255,255,255,.22); }
-.pick.sel { box-shadow: 0 0 0 4px var(--navy); }
-.label { opacity: .95; }
 
-/* Boutons génériques */
-.cbtns { display: grid; gap: 14px; width: 100%; max-width: 440px; margin-top: 10px; }
-.cbtns.grid { grid-template-columns: 1fr 1fr; }
-.cbtns.row { grid-template-columns: 1fr 1fr; }
-.cbtns.row .cbtn { min-height: 46vh; font-size: 30px; }
-.cbtns.one { grid-template-columns: 1fr; }
-.cbtns.one .cbtn { min-height: 52vh; font-size: 44px; border-radius: 50%; aspect-ratio: 1; min-height: 0; width: min(80vw, 360px); justify-self: center; }
-.cbtns.cross { grid-template-columns: repeat(3, 1fr); grid-template-areas: "a b c" "d e f" "g h i"; }
-.cbtns.cross .cbtn { aspect-ratio: 1; min-height: 0; padding: 6px; font-size: 13px; }
-.cbtns.cross .cbtn .ic { font-size: 44px; }
-.cbtn {
-  min-height: 120px; border-radius: 26px; border: 2px solid rgba(255,255,255,.22); background: var(--c); color: #fff;
-  font: inherit; font-weight: 900; font-size: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  box-shadow: 0 9px 0 rgba(0,0,0,.35); text-shadow: 0 2px 0 rgba(0,0,0,.45); touch-action: manipulation; transition: transform .08s, opacity .2s;
-}
-.cbtn .ic { font-size: 40px; text-shadow: none; }
-.cbtn:active, .cbtn.pop { transform: translateY(6px); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
-.cbtn.sel { box-shadow: 0 0 0 5px var(--navy), 0 9px 0 5px rgba(0,0,0,.35); transform: scale(1.04); }
-.cbtn.dim { opacity: .3; }
-.teamtag { margin-top: 10px; padding: 12px 20px; border-radius: 20px; background: var(--c); border: 2px solid rgba(255,255,255,.22); font-size: 19px; box-shadow: 0 6px 0 rgba(0,0,0,.3); }
-
-/* Guerre des couleurs */
-.pgrid { display: grid; gap: 6px; width: 100%; max-width: 460px; margin: 12px 0; touch-action: none; }
-.pcell { aspect-ratio: 1; border-radius: 10px; background: rgba(255,255,255,.75); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 4px 0 rgba(0,0,0,.25); touch-action: none; }
-.pcell.mine { transform: scale(.94); }
-.pscore { font-size: 40px; font-weight: 900; }
-.progress { background: rgba(255,255,255,.55); border: 2px solid rgba(255,255,255,.22); height: 22px; }
-.tapbtn { border-color: #fff; background: var(--c); font-style: normal; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
-.tapbtn.next { animation: none; transform: scale(1.03); box-shadow: 0 0 0 5px var(--yellow), 0 10px 0 5px rgba(0,0,0,.35); }
-.tapbtn.hit { transform: translateY(6px); background: var(--c); color: #fff; }
-.bombbtn { border-color: #fff; background: radial-gradient(circle at 40% 35%, #ff8a8a, #ff4d5e 60%, #c9243a); box-shadow: 0 10px 0 rgba(0,0,0,.35); }
-#status { background: rgba(12,10,22,.94); }
-.ptoast { background: var(--yellow); color: var(--navy); border-color: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.3); }
-.h1 { font-style: normal; }
-.pick.color { background: var(--c); border-color: #fff; }
-.pick.color.sel { box-shadow: 0 0 0 4px var(--navy); }
-.bg .sun { width: 22vmin; height: 22vmin; }
-
-/* ---------- Thème Miami by night ---------- */
-.btn, .cbtn, .tapbtn, .teamtag, input.text { border-radius: 8px; }
-.btn { border: 2px solid rgba(255,255,255,.22); box-shadow: 5px 5px 0 rgba(0,0,0,.55); font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: .04em; font-size: 24px; }
-.btn.small { font-size: 16px; }
-.btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 rgba(0,0,0,.55); }
-.cbtn { border: 2px solid rgba(255,255,255,.22); box-shadow: 6px 6px 0 rgba(0,0,0,.55); font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: .04em; }
-.cbtn:active, .cbtn.pop { transform: translate(4px, 4px); box-shadow: 2px 2px 0 rgba(0,0,0,.55); }
-.cbtn.sel { box-shadow: 0 0 0 4px #fff, 6px 6px 0 4px rgba(0,0,0,.55); }
-.h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: .03em; }
-.pick { background: rgba(12,10,22,.7); border: 2px solid rgba(255,255,255,.5); border-radius: 8px; }
-.pick.color { border-radius: 50%; }
-#top { background: linear-gradient(180deg, rgba(12,10,22,.9), rgba(12,10,22,0)); }
-.ptoast { background: var(--pink); color: #fff; border-radius: 6px; }
-#status { background: rgba(12,10,22,.94); }
-.pcell { background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.5); border-radius: 6px; }
-
-/* ---------- Thème braquage ---------- */
-.btn { border: 1px solid rgba(255,255,255,.3); border-radius: 4px; box-shadow: 0 10px 24px rgba(0,0,0,.6); background: linear-gradient(180deg, var(--c, var(--red)), rgba(0,0,0,.35)), var(--c, var(--red)); }
-.cbtn { border: 1px solid rgba(255,255,255,.3); border-radius: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.6); background: linear-gradient(180deg, var(--c), rgba(0,0,0,.4)), var(--c); }
-.cbtn.sel { box-shadow: 0 0 0 3px #fff, 0 10px 24px rgba(0,0,0,.6); }
-.tapbtn { border-radius: 6px; border: 1px solid rgba(255,255,255,.3); background: linear-gradient(180deg, var(--c), rgba(0,0,0,.45)), var(--c); }
-.tapbtn.next { box-shadow: 0 0 0 3px #fff, 0 10px 24px rgba(0,0,0,.6); }
-#top { background: linear-gradient(180deg, rgba(5,5,10,.95), rgba(5,5,10,0)); }
-.brand { letter-spacing: .08em; }
-.ptoast { background: rgba(8,8,14,.95); border: 1px solid rgba(255,255,255,.25); border-left: 4px solid var(--red); color: #fff; }
-.pick { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; }
-.pick.color { background: var(--c); border-radius: 50%; }
-input.text { background: rgba(255,255,255,.95); border-radius: 4px; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
-.teamtag { border: 1px solid rgba(255,255,255,.3); border-radius: 4px; }
-.pcell { border-radius: 3px; }
+/* =================== Thème club & lasers =================== */
+#app { text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+#top { background: linear-gradient(180deg, rgba(5,2,8,.95), rgba(5,2,8,0)); }
+.brand { font-size: 26px; letter-spacing: .04em; }
+#me { font-family: Grotesk, sans-serif; font-weight: 700; }
+.h1 { font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 52px; letter-spacing: .02em;
+  text-shadow: -.02em 0 0 rgba(255,40,90,.85), .02em 0 0 rgba(40,255,200,.75); }
+.sub { font-size: 17px; color: rgba(255,255,255,.8); }
+.label { font-family: Grotesk, sans-serif; font-weight: 700; }
+.btn { border-radius: 40px; border: 1px solid rgba(255,255,255,.25); background: linear-gradient(90deg, var(--c, var(--pink)), rgba(143,91,255,.9)); box-shadow: 0 0 24px var(--c, var(--pink));
+  font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 28px; letter-spacing: .04em; text-shadow: none; }
+.btn.small { font-size: 18px; background: rgba(255,255,255,.08); box-shadow: none; border-color: rgba(255,255,255,.2); }
+.btn:active { transform: scale(.97); color: #fff; }
+.cbtn { border-radius: 26px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.55); box-shadow: 0 0 0 2px var(--c), 0 0 26px var(--c);
+  font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: .04em; text-shadow: none; }
+.cbtn:active, .cbtn.pop { transform: scale(.96); background: var(--c); }
+.cbtn.sel { background: var(--c); color: #000; }
+.cbtns.one .cbtn { border-radius: 50%; }
+input.text { border-radius: 40px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; box-shadow: none; font-family: Grotesk, sans-serif; }
+.pick { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; }
+.pick.sel { box-shadow: 0 0 0 2px #fff, 0 0 18px #fff; }
+.pick.color { background: var(--c); border-radius: 50%; box-shadow: 0 0 14px var(--c); }
+.pick.color.sel { box-shadow: 0 0 0 3px #fff, 0 0 20px var(--c); }
+.tapbtn { border-radius: 30px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.55); box-shadow: 0 0 0 2px var(--c), 0 0 30px var(--c); font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 44px; }
+.tapbtn.next { box-shadow: 0 0 0 4px #fff, 0 0 40px var(--c); animation: none; }
+.tapbtn.hit { background: var(--c); }
+.bombbtn { background: radial-gradient(circle at 40% 35%, #ff6b8a, #ff285a 60%, #7a0b25); border: none; box-shadow: 0 0 50px #ff285a; }
+.progress { height: 8px; border: none; background: rgba(255,255,255,.12); border-radius: 4px; }
+.progress i { background: linear-gradient(90deg, var(--pink), var(--cyan)); box-shadow: none; }
+.teamtag { border-radius: 30px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 0 24px var(--c); }
+.pcell { border-radius: 8px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); box-shadow: none; }
+.pscore { font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 54px; }
+.ptoast { background: rgba(0,0,0,.85); border: 1px solid rgba(255,255,255,.2); border-radius: 30px; color: #fff; box-shadow: 0 0 20px var(--pink); }
+#status { background: rgba(5,2,8,.95); }
+.stat b { color: var(--gold); }

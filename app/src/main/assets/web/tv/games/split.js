@@ -12,9 +12,9 @@
     '.split .duels{position:absolute;left:80px;right:80px;top:360px;display:flex;flex-wrap:wrap;justify-content:center;gap:40px}' +
     '.split .duel{width:760px;padding:22px 30px;display:flex;align-items:center;justify-content:space-between}' +
     '.split .side{display:flex;flex-direction:column;align-items:center;gap:8px;width:250px;font-size:30px;font-weight:800}' +
-    '.split .choice{font-family:Anton,Impact,sans-serif;font-size:36px;letter-spacing:.04em;min-height:46px}' +
+    '.split .choice{font-family:Bebas,Impact,sans-serif;font-size:36px;letter-spacing:.04em;min-height:46px}' +
     '.split .choice.share{color:#3ee08f}.split .choice.steal{color:#ff3d5a}' +
-    '.split .vs{font-family:Anton,Impact,sans-serif;font-size:60px;color:#f2c14e}' +
+    '.split .vs{font-family:Bebas,Impact,sans-serif;font-size:60px;color:#f2c14e}' +
     '.split .gain{font-size:30px;color:#f2c14e;min-height:40px}' +
     '.split .bye{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:28px;opacity:.8}'
   );

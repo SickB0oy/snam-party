@@ -30,7 +30,6 @@
     SP.ctx = null;
     document.body.classList.remove('ingame');
     SP.sfx.music(true, 0.5, 'lobby');
-    SP.scene3d.setMode('lobby'); SP.scene3d.setAccent('#ff3d5a');
     renderLobby();
     SP.screenAll(lobbyScreen);
   }
@@ -44,32 +43,25 @@
       var p = players[i];
       if (p) {
         slots += '<div class="slot filled' + (p.connected ? '' : ' off') + '" style="--c:' + p.color + '">' +
-          SP.avatarHtml(p, 96) + '<div class="slot-name">' + (p.vip ? '👑 ' : '') + SP.esc(p.name) + '</div></div>';
+          SP.avatarHtml(p, 100) + '<div class="slot-name">' + SP.esc(p.name) + '</div>' + (p.vip ? '<div class="slot-vip">👑</div>' : '') + '</div>';
       } else {
-        slots += '<div class="slot"><div class="slot-empty">P' + (i + 1) + '</div><div class="slot-name">libre</div></div>';
+        slots += '<div class="slot"><div class="slot-empty">' + (i + 1) + '</div></div>';
       }
     }
     var count = players.length;
-    var hint = count === 0 ? 'Scanne le QR code avec ton téléphone pour rejoindre !'
-      : 'Le joueur 👑 lance la partie depuis son téléphone · ou appuie sur OK';
+    var hint = count === 0 ? 'Scanne le QR code pour rejoindre'
+      : '👑 lance la partie depuis son téléphone · ou OK sur la télécommande';
     SP.view().innerHTML =
       '<div class="lobby">' +
-      '  <div class="lobby-left">' +
-      '    <div class="logo"><div class="logo-snam title-font neon">SNAM</div>' +
-      '    <div class="logo-party title-font">PARTY</div><div class="logo-sub">LA NUIT DU BRAQUAGE</div></div>' +
-      '    <div class="join panel" style="--c:var(--cyan)">' +
-      '      <div class="qr" id="qr"></div>' +
-      '      <div class="join-text"><div class="join-step">1. Connecte-toi au <b>même Wi-Fi</b> que la TV</div>' +
-      '      <div class="join-step">2. Scanne le QR code</div><div class="join-step">ou va sur</div>' +
-      '      <div class="join-url neon" style="--c:var(--yellow)">' + SP.esc(SP.info.url.replace(/\/$/, '')) + '</div></div>' +
-      '    </div>' +
+      '  <div class="logo title-font neon">SNAM PARTY</div>' +
+      '  <div class="slots">' + slots + '</div>' +
+      '  <div class="join panel">' +
+      '    <div class="qr" id="qr"></div>' +
+      '    <div class="join-text"><div>Même Wi-Fi que la TV, scanne ou va sur</div>' +
+      '    <div class="join-url">' + SP.esc(SP.info.url.replace(/^http:\/\//, '').replace(/\/$/, '')) + '</div>' +
+      '    <div class="lobby-hint">' + hint + '</div></div>' +
       '  </div>' +
-      '  <div class="lobby-right">' +
-      '    <div class="lobby-title title-font neon" style="--c:var(--purple)">Joueurs <span>' + count + '/' + SP.MAX_PLAYERS + '</span></div>' +
-      '    <div class="slots">' + slots + '</div>' +
-      '    <div class="lobby-hint">' + hint + '</div>' +
-      '  </div>' +
-      (window.SnamApp ? '<div class="version">v' + SP.esc(SnamApp.version()) + ' · ▲ Haut : vérifier les mises à jour</div>' : '') +
+      (window.SnamApp ? '<div class="version">v' + SP.esc(SnamApp.version()) + ' · ▲ mises à jour</div>' : '') +
       '</div>';
     drawQR(document.getElementById('qr'), SP.info.url);
   }
@@ -78,7 +70,7 @@
   function drawQR(el, text) {
     if (!el || !window.makeQR) return;
     var q = window.makeQR(text, 'M');
-    var n = q.getModuleCount(), quiet = 2, size = 300;
+    var n = q.getModuleCount(), quiet = 2, size = 220;
     var cell = Math.floor(size / (n + quiet * 2));
     var px = cell * (n + quiet * 2);
     var c = document.createElement('canvas');
@@ -149,7 +141,6 @@
     SP.introTeams = teams;
     document.body.classList.add('ingame');
     SP.sfx.music(true, 0.42, 'game');
-    SP.scene3d.setMode('intro'); SP.scene3d.setAccent(g.color);
     SP.sfx.whoosh();
     var dur = SP.T(9000);
     SP.view().innerHTML =
@@ -181,7 +172,6 @@
     ids = ids.filter(function (id) { return SP.players[id]; });
     SP.state = 'game';
     SP.sfx.music(true, 0.32, 'game');
-    SP.scene3d.setMode('game');
     var timers = [];
     var ctx = {
       game: g, ids: ids, alive: true, state: {},
@@ -239,7 +229,6 @@
     SP.state = 'results';
     SP.ctx = null;
     SP.sfx.music(true, 0.5, 'lobby');
-    SP.scene3d.setMode('results');
     // Les joueurs sans score (partis) sont classés derniers.
     var ranked = SP.rank(scores).filter(function (e) { return SP.players[e.id]; });
     ranked.forEach(function (e) {
@@ -282,7 +271,6 @@
     SP.state = 'final';
     document.body.classList.remove('ingame');
     SP.sfx.music(true, 0.55, 'lobby');
-    SP.scene3d.setMode('final'); SP.scene3d.setAccent('#f2c14e');
     var total = SP.rank(SP.list().reduce(function (o, p) { o[p.id] = p.coins; return o; }, {}));
     var podium = [1, 0, 2].map(function (pos) {
       var e = total[pos];

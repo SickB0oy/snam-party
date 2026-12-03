@@ -124,7 +124,7 @@ body { background: #000; }
   width: 100%; border-radius: 18px 18px 0 0; display: flex; justify-content: center; padding-top: 20px;
   background: linear-gradient(180deg, var(--c), rgba(12,10,22,.95));
   border: 3px solid var(--c); border-bottom: none; box-shadow: 0 14px 30px rgba(0,0,0,.55);
-  font-size: 90px; font-weight: 900; font-style: italic;
+  font-size: 90px; font-weight: 900; font-style: normal;
 }
 .pod1 .pod-block { height: 260px; }
 .pod2 .pod-block { height: 180px; }
@@ -150,44 +150,55 @@ body { background: #000; }
 .answered > span.wait { opacity: .25; transform: scale(.85); }
 .version { position: absolute; right: 40px; top: 18px; font-size: 22px; opacity: .55; font-weight: 600; }
 
-/* Thème cartoon : lisibilité du texte posé sur le décor */
-#view { text-shadow: 0 2px 4px rgba(0,0,0,.7); }
-.chip-coins, .pod-coins, .res-coins { text-shadow: 0 3px 0 var(--navy); }
-.teams { display: flex; align-items: center; gap: 30px; margin-top: 10px; }
-.team { padding: 14px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.team-name { font-size: 40px; }
-.team-players { display: flex; gap: 14px; }
-.vs { font-size: 70px; }
-.version { text-shadow: 0 2px 0 rgba(0,0,0,.5); opacity: .85; }
-.intro { gap: 12px; }
-.intro-icon { font-size: 130px; }
-.intro-name { font-size: 130px; line-height: 1; }
-.intro-rules { font-size: 32px; }
 
-/* ---------- Thème braquage cinématique ---------- */
-#view { text-shadow: 0 2px 6px rgba(0,0,0,.85); }
-.logo { transform: none; text-align: left; margin: 10px 0 36px; line-height: .86; align-self: flex-start; }
-.logo-snam { font-size: 190px; color: #fff; }
-.logo-party { font-size: 120px; color: var(--red); letter-spacing: .32em; }
-.logo-sub { font-family: Anton, Impact, sans-serif; font-size: 30px; letter-spacing: .5em; color: var(--gold); margin-top: 18px; }
-.lobby-title { font-size: 60px; }
-.slot { border-radius: 4px; border: 2px dashed rgba(255,255,255,.25); background: rgba(8,8,14,.6); }
-.slot.filled { border: 1px solid rgba(255,255,255,.2); border-left: 5px solid var(--c); background: rgba(8,8,14,.82); box-shadow: 0 14px 30px rgba(0,0,0,.6); }
-.slot-empty { color: rgba(255,255,255,.25); font-family: Anton, Impact, sans-serif; font-weight: 400; }
-.chip { border-radius: 4px; background: rgba(8,8,14,.88); border: 1px solid rgba(255,255,255,.18); border-left: 4px solid var(--c); box-shadow: 0 10px 24px rgba(0,0,0,.6); }
+/* =================== Thème club & lasers =================== */
+#view { text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.lobby { display: block; padding: 0; }
+.lobby .logo { position: absolute; left: 0; right: 0; top: 50px; text-align: center; font-size: 300px; line-height: .85; transform: none; margin: 0; }
+.lobby .slots { position: absolute; left: 180px; right: 180px; top: 400px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 20px; }
+.slot { position: relative; height: 230px; border-radius: 115px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); gap: 16px; }
+.slot.filled { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1); box-shadow: 0 0 40px rgba(0,0,0,.4); animation: popin .45s cubic-bezier(.2,1.6,.4,1); }
+.slot-empty { font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 54px; color: rgba(255,255,255,.2); }
+.slot-name { font-family: Grotesk, sans-serif; font-weight: 700; font-size: 24px; text-transform: uppercase; max-width: 88%; }
+.slot-vip { position: absolute; top: 14px; font-size: 30px; }
+.join { position: absolute; left: 50%; top: 690px; transform: translateX(-50%); display: flex; gap: 36px; align-items: center; padding: 24px 44px 24px 24px; }
+.qr { width: 220px; height: 220px; border-radius: 14px; border: none; box-shadow: none; }
+.qr canvas { width: 220px; height: 220px; }
+.join-text { font-size: 26px; color: rgba(255,255,255,.7); gap: 6px; }
+.join-url { font-family: Grotesk, sans-serif; font-weight: 700; font-size: 46px; color: #fff; }
+.lobby-hint { margin-top: 10px; padding: 0; font-size: 24px; font-weight: 500; color: var(--cyan); background: none; border: none; text-align: left; animation: pulse 2.4s infinite; }
+.version { position: absolute; right: 34px; top: 20px; font-size: 20px; opacity: .5; }
+
+#bar { background: linear-gradient(180deg, rgba(5,2,8,0), rgba(5,2,8,.85) 45%); }
+.chip { border-radius: 60px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); box-shadow: none; padding: 6px 22px 6px 6px; }
+.chip-name { font-family: Grotesk, sans-serif; font-weight: 700; }
 .chip-coins { color: var(--gold); }
-#bar { background: linear-gradient(180deg, rgba(5,5,10,0), rgba(5,5,10,.92) 45%); }
-.lobby-hint { border-radius: 4px; background: rgba(8,8,14,.8); border: 1px solid rgba(255,255,255,.18); font-weight: 600; letter-spacing: .04em; }
-.qr { border: 6px solid #fff; border-radius: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
-.join-url { color: var(--gold); }
-.intro-step { color: var(--gold); letter-spacing: .5em; font-family: Anton, Impact, sans-serif; font-weight: 400; }
-.intro-icon { filter: drop-shadow(0 10px 30px rgba(0,0,0,.8)); }
-.intro-bar { height: 6px; border: none; background: rgba(255,255,255,.15); box-shadow: none; border-radius: 3px; }
-.tbar { height: 6px; border: none; background: rgba(255,255,255,.15); }
-.timer { border: 3px solid var(--c); background: rgba(8,8,14,.85); box-shadow: 0 10px 24px rgba(0,0,0,.6); font-family: Anton, Impact, sans-serif; font-weight: 400; }
-.g-head .tag { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .25em; color: #fff; }
-.res-row { background: rgba(255,255,255,.05); border-radius: 3px; }
-.res-coins { color: var(--gold); text-shadow: none; }
-.pod-block { border-radius: 4px 4px 0 0; background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(8,8,14,.95)); border: 1px solid rgba(255,255,255,.2); border-top: 6px solid var(--c); font-family: Anton, Impact, sans-serif; font-weight: 400; font-style: normal; }
-.toast { border-radius: 4px; background: rgba(8,8,14,.92); border: 1px solid rgba(255,255,255,.2); border-left: 5px solid var(--c); box-shadow: 0 14px 30px rgba(0,0,0,.6); }
-.flash { font-family: Anton, Impact, sans-serif; }
+.toast { border-radius: 40px; background: rgba(0,0,0,.75); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 0 30px var(--c); }
+.flash { font-family: Bebas, Impact, sans-serif; text-shadow: -.02em 0 0 rgba(255,40,90,.85), .02em 0 0 rgba(40,255,200,.75), 0 0 .2em rgba(255,255,255,.4); }
+
+.intro { gap: 14px; }
+.intro-step { font-family: Grotesk, sans-serif; font-weight: 700; letter-spacing: .5em; font-size: 26px; color: var(--pink); }
+.intro-icon { font-size: 130px; filter: drop-shadow(0 0 30px var(--c)); }
+.intro-name { font-size: 170px; line-height: .9; }
+.intro-rules { font-size: 32px; padding: 26px 50px; }
+.intro-bar { height: 6px; border: none; border-radius: 3px; background: rgba(255,255,255,.12); box-shadow: none; }
+.intro-bar i { background: linear-gradient(90deg, var(--pink), var(--cyan)); }
+.team { border-radius: 24px; }
+.team-name { font-size: 54px; }
+.vs { font-size: 90px; }
+
+.g-head .tag { font-family: Grotesk, sans-serif; font-weight: 700; letter-spacing: .3em; color: #fff; text-shadow: none; }
+.timer { border: none; background: rgba(0,0,0,.6); box-shadow: 0 0 0 4px var(--c), 0 0 30px var(--c); font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 64px; }
+.tbar { height: 6px; border: none; background: rgba(255,255,255,.12); }
+.tbar i { background: linear-gradient(90deg, var(--pink), var(--cyan)); }
+
+.res-title { font-size: 110px; }
+.res-row { border-radius: 60px; background: rgba(255,255,255,.06); border-left: none; box-shadow: inset 4px 0 0 var(--c); }
+.res-name { font-family: Grotesk, sans-serif; font-weight: 700; }
+.res-coins { color: var(--gold); text-shadow: 0 0 20px rgba(255,211,77,.5); font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 54px; }
+.final-title { font-size: 120px; }
+.pod-name { font-family: Grotesk, sans-serif; font-weight: 700; }
+.pod-block { border-radius: 30px 30px 0 0; background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.2); border-bottom: none; box-shadow: 0 -10px 40px var(--c); font-family: Bebas, Impact, sans-serif; font-weight: 400; font-size: 120px; }
+.teams { display: flex; align-items: center; gap: 30px; margin-top: 10px; }
+.team { padding: 14px 30px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.team-players { display: flex; gap: 14px; }

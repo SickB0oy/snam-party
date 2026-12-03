@@ -103,12 +103,12 @@
       g.fillStyle = '#1b1230'; g.fill();
       g.lineWidth = 9; g.strokeStyle = p.color; g.stroke();
       g.font = '62px sans-serif'; g.fillStyle = '#fff'; g.fillText(p.avatar, x, groundY - 56 - h);
-      g.font = '900 30px Montserrat, sans-serif'; g.lineWidth = 6; g.strokeStyle = '#1e2a5a'; g.strokeText(p.name, x, groundY + 50); g.fillStyle = p.color; g.fillText(p.name, x, groundY + 50);
+      g.font = '900 30px Grotesk, sans-serif'; g.lineWidth = 6; g.strokeStyle = '#1e2a5a'; g.strokeText(p.name, x, groundY + 50); g.fillStyle = p.color; g.fillText(p.name, x, groundY + 50);
       g.globalAlpha = 1;
     });
     if (depth >= 0) rope();
     if (now < st.t0) {
-      g.font = '110px Anton, Impact, sans-serif'; g.fillStyle = '#fff'; g.shadowColor = '#1e2a5a'; g.shadowBlur = 0; g.lineWidth = 10; g.strokeStyle = '#1e2a5a'; g.strokeText('PRÊTS…', W / 2, 200);
+      g.font = '110px Bebas, Impact, sans-serif'; g.fillStyle = '#fff'; g.shadowColor = '#1e2a5a'; g.shadowBlur = 0; g.lineWidth = 10; g.strokeStyle = '#1e2a5a'; g.strokeText('PRÊTS…', W / 2, 200);
       g.fillText('PRÊTS…', W / 2, 200); g.shadowBlur = 0;
     }
   }

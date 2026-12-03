@@ -1,100 +1,93 @@
-/* Snam Party — thème « braquage » cinématique (TV + téléphone) */
-@font-face {
-  font-family: "Montserrat";
-  src: url("fonts/Montserrat.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-}
-@font-face {
-  font-family: "Montserrat";
-  src: url("fonts/Montserrat-Italic.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: italic;
-}
-@font-face {
-  font-family: "Anton";
-  src: url("fonts/Anton.ttf") format("truetype");
-  font-weight: 400;
-}
+/* Snam Party — thème « club & lasers » (TV + téléphone) */
+@font-face { font-family: "Bebas"; src: url("fonts/BebasNeue.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; }
 
 :root {
-  --pink: #ff3d8b;
-  --cyan: #23d5c8;
+  --pink: #ff285a;
+  --cyan: #28ffc8;
   --purple: #8f5bff;
-  --yellow: #f2c14e;
+  --yellow: #ffd34d;
   --orange: #ff8a3d;
-  --green: #3ee08f;
+  --green: #28ffc8;
   --blue: #4c8dff;
   --lime: #b6f05a;
-  --red: #ff3d5a;
-  --gold: #f2c14e;
-  --ink: #f3f3f7;
-  --navy: #07070c;
-  --night: #07070c;
-  --c: var(--red);
+  --red: #ff285a;
+  --gold: #ffd34d;
+  --ink: #ffffff;
+  --navy: #050208;
+  --night: #050208;
+  --c: var(--pink);
 }
 
 * { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0; height: 100%;
-  background: #07070c;
+  background: #050208;
   color: var(--ink);
-  font-family: "Montserrat", "Roboto", "Segoe UI", sans-serif;
+  font-family: "Grotesk", "Roboto", "Segoe UI", sans-serif;
   -webkit-tap-highlight-color: transparent;
   overflow: hidden;
 }
 
-/* ---------- Titres : condensés, blancs, ombre douce ; l'accent vient de --c ---------- */
-.title-font { font-family: "Anton", "Impact", sans-serif; font-weight: 400; font-style: normal; text-transform: uppercase; letter-spacing: .03em; }
+/* ---------- Typographie ---------- */
+.title-font { font-family: "Bebas", "Impact", sans-serif; font-weight: 400; font-style: normal; text-transform: uppercase; letter-spacing: .02em; }
+/* Titres : effet de décalage rouge / turquoise + halo */
 .neon {
   color: #fff;
-  text-shadow: 0 .04em 0 rgba(0, 0, 0, .6), 0 0 .35em rgba(0, 0, 0, .75);
+  text-shadow: -.02em 0 0 rgba(255, 40, 90, .85), .02em 0 0 rgba(40, 255, 200, .75), 0 0 .2em rgba(255, 255, 255, .3);
 }
 .neon-outline { color: #fff; }
 .flicker { display: inline-block; }
 
-/* ---------- Panneaux : verre fumé, filet fin, barre d'accent à gauche ---------- */
+/* ---------- Panneaux : verre sombre arrondi ---------- */
 .panel {
-  background: linear-gradient(180deg, rgba(18, 18, 28, .86), rgba(8, 8, 14, .9));
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-left: 5px solid var(--c);
-  border-radius: 4px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+  background: rgba(0, 0, 0, .55);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 24px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, .4);
 }
 
-/* ---------- Décor CSS (téléphone, ou TV sans 3D) ---------- */
+/* ---------- Décor : brume colorée + lasers + grain ---------- */
 .bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-.bg .sky {
+.bg .haze {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 60% 35% at 50% 72%, rgba(255, 61, 90, .28), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 15% 80%, rgba(35, 213, 200, .18), transparent 70%),
-    linear-gradient(180deg, #05050a 0%, #0e0c1e 55%, #1a1026 72%, #07070c 100%);
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(120, 40, 255, .38), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(255, 40, 90, .2), transparent 70%),
+    #050208;
 }
-.bg .skyline {
-  position: absolute; left: 0; right: 0; top: 52%; height: 22%;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 200, 120, .16) 7px 10px),
-    #0b0a14;
-  clip-path: polygon(0 100%, 0 70%, 3% 70%, 3% 45%, 6% 45%, 6% 60%, 9% 60%, 9% 30%, 11% 30%, 11% 18%, 12% 18%, 12% 30%, 14% 30%, 14% 55%, 18% 55%, 18% 40%, 21% 40%, 21% 65%, 26% 65%, 26% 35%, 30% 35%, 30% 52%,
-    36% 52%, 36% 25%, 40% 25%, 40% 48%, 45% 48%, 45% 12%, 47% 12%, 47% 5%, 48% 5%, 48% 12%, 50% 12%, 50% 44%, 55% 44%, 55% 62%,
-    58% 62%, 58% 38%, 61% 38%, 61% 20%, 63% 20%, 63% 8%, 64% 8%, 64% 20%, 66% 20%, 66% 42%, 69% 42%, 69% 28%, 72% 28%, 72% 50%, 76% 50%, 76% 35%, 79% 35%, 79% 60%, 83% 60%, 83% 48%, 86% 48%, 86% 72%, 100% 72%, 100% 100%);
+.bg .lasers i {
+  position: absolute; left: 50%; bottom: -4%; width: .3vmin; height: 150vmax; margin-left: -.15vmin;
+  transform-origin: 50% 100%;
+  background: linear-gradient(0deg, rgba(255, 255, 255, .95), rgba(255, 40, 90, .7) 20%, transparent 85%);
+  box-shadow: 0 0 1.2vmin #ff285a, 0 0 3vmin #ff285a;
+  will-change: transform;
+  animation: sweep 9s ease-in-out infinite alternate;
 }
-.bg .street {
-  position: absolute; left: 0; right: 0; top: 74%; bottom: 0;
-  background: linear-gradient(180deg, #0c0b16, #050508);
+.bg .lasers i:nth-child(even) {
+  background: linear-gradient(0deg, rgba(255, 255, 255, .9), rgba(40, 255, 200, .6) 20%, transparent 85%);
+  box-shadow: 0 0 1.2vmin #28ffc8, 0 0 3vmin #28ffc8;
 }
-.bg canvas#scene3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.bg .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .65) 100%); }
-.bg .dim { position: absolute; inset: 0; background: rgba(5, 5, 10, 0); transition: background .8s; }
-body.ingame .bg .dim { background: rgba(5, 5, 10, .5); }
+.bg .lasers i:nth-child(1) { --a: -40deg; --b: -24deg; animation-duration: 11s; }
+.bg .lasers i:nth-child(2) { --a: -22deg; --b: -34deg; animation-duration: 8s; }
+.bg .lasers i:nth-child(3) { --a: -8deg; --b: 6deg; animation-duration: 13s; }
+.bg .lasers i:nth-child(4) { --a: 10deg; --b: -4deg; animation-duration: 9s; }
+.bg .lasers i:nth-child(5) { --a: 24deg; --b: 36deg; animation-duration: 12s; }
+.bg .lasers i:nth-child(6) { --a: 40deg; --b: 22deg; animation-duration: 10s; }
+@keyframes sweep { from { transform: rotate(var(--a)); } to { transform: rotate(var(--b)); } }
+.bg .grain {
+  position: absolute; inset: 0; opacity: .12;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.bg .dim { position: absolute; inset: 0; background: rgba(5, 2, 8, 0); transition: background .8s; }
+body.ingame .bg .dim { background: rgba(5, 2, 8, .55); }
 
-/* ---------- Avatars ---------- */
+/* ---------- Avatars : fond noir, anneau lumineux ---------- */
 .avatar {
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  border: 3px solid var(--c);
-  background: radial-gradient(circle at 50% 30%, #2a2a38, #0b0b12 75%);
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, .6), 0 8px 18px rgba(0, 0, 0, .6);
+  border: none;
+  background: #000;
+  box-shadow: 0 0 0 3px var(--c), 0 0 24px var(--c);
   line-height: 1;
 }

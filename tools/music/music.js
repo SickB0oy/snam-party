@@ -1,57 +1,56 @@
-/* Snam Party — générateur de la musique du jeu : instru trap / hip-hop « Miami by night ».
- * Sert uniquement à fabriquer app/src/main/assets/web/shared/music.ogg (voir render_loop.py) :
- * l'app joue ensuite ce fichier en boucle, sans aucun calcul pendant le jeu.
+/* Snam Party — générateur de la musique : électro « French touch » saturée et funky
+ * (basse distordue qui pompe, accords coups de poing, claps géants, chœurs, montées filtrées).
+ * Sert uniquement à fabriquer app/src/main/assets/web/shared/music.ogg (voir render_loop.py).
  */
 (function (root) {
-  var BPM = 140;
+  var BPM = 120;
   var STEP = 60 / BPM / 4;
 
-  // Do mineur : Cm – Ab – Eb – Bb
-  var PROG = [
-    { root: 36, chord: [60, 63, 67] },
-    { root: 32, chord: [60, 63, 68] },
-    { root: 39, chord: [58, 63, 67] },
-    { root: 34, chord: [58, 62, 65] }
-  ];
-  // Motif de cloches (pas, note) sur 2 mesures
-  var BELLS = [
-    [[0, 72], [3, 75], [6, 79], [8, 77], [10, 75], [12, 72], [14, 70]],
-    [[0, 72], [3, 75], [6, 80], [8, 79], [11, 75], [14, 77]]
-  ];
-  var BELLS_B = [
-    [[0, 84], [2, 82], [4, 79], [6, 75], [8, 77], [11, 79], [14, 82]],
-    [[0, 80], [3, 79], [6, 75], [8, 74], [10, 75], [12, 79], [14, 77]]
-  ];
-  // 808 : pas où la basse frappe (1 = fondamentale, 2 = octave, 3 = glissé vers la note suivante)
-  var BASS_A = { 0: 1, 6: 1, 10: 2, 14: 3 };
-  var BASS_B = { 0: 1, 3: 1, 6: 1, 8: 2, 11: 1, 14: 3 };
+  // La mineur : Am – F – G – Em (décalages par rapport à La)
+  var SHIFT = [0, -4, -2, -5];
+  var TRIADS = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]];
+  // Riff de basse funky (pas, note, durée en pas) sur une mesure, en La
+  var RIFF = [[0, 45, 2], [3, 57, 1], [4, 45, 2], [6, 55, 1], [7, 45, 1], [8, 45, 2], [11, 57, 1], [12, 48, 2], [14, 50, 1], [15, 52, 1]];
+  var STABS = [0, 3, 6, 10, 12];
   var SECTIONS = ['intro', 'A', 'B', 'A2', 'break', 'B2'];
 
   function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
   function create(ac, out, opts) {
     opts = opts || {};
-    var master = ac.createGain(); master.gain.value = 0.9;
+    var master = ac.createGain(); master.gain.value = 0.8;
     var comp = ac.createDynamicsCompressor();
-    comp.threshold.value = -12; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.12;
+    comp.threshold.value = -18; comp.ratio.value = 6; comp.attack.value = 0.002; comp.release.value = 0.08; comp.knee.value = 4;
     master.connect(comp); comp.connect(out);
-    function bus(v) { var g = ac.createGain(); g.gain.value = v; g.connect(master); return g; }
-    var drums = bus(0.85), sub = bus(0.9), keys = bus(0.32), pad = bus(0.22);
 
-    // Saturation douce pour le 808
-    var shaper = ac.createWaveShaper();
-    var curve = new Float32Array(1024);
-    for (var i = 0; i < 1024; i++) { var x = i / 512 - 1; curve[i] = Math.tanh(2.2 * x); }
-    shaper.curve = curve; shaper.connect(sub);
+    // Sidechain : basse, accords, nappes « pompent » à chaque grosse caisse
+    var pump = ac.createGain(); pump.connect(master);
+    function bus(dest, v) { var g = ac.createGain(); g.gain.value = v; g.connect(dest); return g; }
+    var drums = bus(master, 0.9);
+    var bassOut = bus(pump, 0.5), stabOut = bus(pump, 0.3), leadOut = bus(pump, 0.2), padOut = bus(pump, 0.22);
 
-    var len = Math.floor(ac.sampleRate * 2.4);
+    function shaper(amount) {
+      var w = ac.createWaveShaper(), c = new Float32Array(2048);
+      for (var i = 0; i < 2048; i++) { var x = i / 1024 - 1; c[i] = Math.tanh(amount * x) / Math.tanh(amount); }
+      w.curve = c; w.oversample = '2x'; return w;
+    }
+    // Chaîne de la basse : saturation forte + filtre global automatisé (montées)
+    var bassDrive = shaper(9);
+    var bassFilter = ac.createBiquadFilter(); bassFilter.type = 'lowpass'; bassFilter.Q.value = 7; bassFilter.frequency.value = 2200;
+    bassDrive.connect(bassFilter); bassFilter.connect(bassOut);
+    var stabDrive = shaper(5);
+    var stabFilter = ac.createBiquadFilter(); stabFilter.type = 'lowpass'; stabFilter.Q.value = 3; stabFilter.frequency.value = 3500;
+    stabDrive.connect(stabFilter); stabFilter.connect(stabOut);
+    var leadDrive = shaper(4); leadDrive.connect(leadOut);
+
+    var len = Math.floor(ac.sampleRate * 2.2);
     var ir = ac.createBuffer(2, len, ac.sampleRate);
-    for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5); }
+    for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
     var rev = ac.createConvolver(); rev.buffer = ir;
-    var revG = ac.createGain(); revG.gain.value = 0.3; rev.connect(revG); revG.connect(master);
+    var revG = ac.createGain(); revG.gain.value = 0.28; rev.connect(revG); revG.connect(master);
     function send(n, a) { var g = ac.createGain(); g.gain.value = a; n.connect(g); g.connect(rev); }
-    send(keys, 0.45); send(pad, 0.6);
-    var clapBus = ac.createGain(); clapBus.connect(drums); send(clapBus, 0.35);
+    send(padOut, 0.6); send(leadOut, 0.3); send(stabOut, 0.15);
+    var clapBus = bus(drums, 1); send(clapBus, 0.4);
 
     var noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
     var nd = noise.getChannelData(0); for (i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
@@ -67,59 +66,72 @@
     }
 
     function kick(t) {
-      var o = ac.createOscillator(), g = ac.createGain();
-      o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.06);
-      env(g, t, 0.002, 0.7, 0.12); o.connect(g); g.connect(drums); o.start(t); o.stop(t + 0.2);
-    }
-    function bass808(t, m, dur, slideTo) {
-      var o = ac.createOscillator(), g = ac.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(mtof(m) * 2.2, t);
-      o.frequency.exponentialRampToValueAtTime(mtof(m), t + 0.04);
-      if (slideTo) {
-        o.frequency.setValueAtTime(mtof(m), t + dur * 0.55);
-        o.frequency.exponentialRampToValueAtTime(mtof(slideTo), t + dur * 0.95);
-      }
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.005);
-      g.gain.setValueAtTime(0.8, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(shaper); o.start(t); o.stop(t + dur + 0.05);
+      var o = ac.createOscillator(), g = ac.createGain(), sh = shaper(3);
+      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.09);
+      env(g, t, 0.002, 1, 0.3); o.connect(sh); sh.connect(g); g.connect(drums); o.start(t); o.stop(t + 0.35);
+      noiseHit(t, 0.012, 'highpass', 4000, 0.4);
+      pump.gain.cancelScheduledValues(t);
+      pump.gain.setValueAtTime(0.18, t);
+      pump.gain.linearRampToValueAtTime(1, t + STEP * 3);
     }
     function clap(t, v) {
-      [0, 0.01, 0.022].forEach(function (o) { noiseHit(t + o, 0.07, 'bandpass', 1400, v, clapBus, 1.2); });
-      noiseHit(t, 0.22, 'bandpass', 1100, v * 0.6, clapBus);
-      var o2 = ac.createOscillator(), g2 = ac.createGain(); o2.type = 'triangle'; o2.frequency.value = 190;
-      env(g2, t, 0.001, v * 0.5, 0.09); o2.connect(g2); g2.connect(clapBus); o2.start(t); o2.stop(t + 0.15);
+      [0, 0.009, 0.019, 0.03].forEach(function (o) { noiseHit(t + o, 0.06, 'bandpass', 1300, v, clapBus, 1.4); });
+      noiseHit(t, 0.3, 'bandpass', 1000, v * 0.55, clapBus, 0.8);
     }
-    function hat(t, v) { noiseHit(t, 0.03, 'highpass', 8500, v); }
-    function openHat(t, v) { noiseHit(t, 0.25, 'highpass', 7000, v); }
+    function hat(t, v, open) { noiseHit(t, open ? 0.2 : 0.03, 'highpass', open ? 7000 : 9000, v); }
+    function crash(t) { noiseHit(t, 1.8, 'highpass', 5000, 0.22); }
     function riser(t, dur) {
       var n = ac.createBufferSource(); n.buffer = noise; n.loop = true;
-      var f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.5;
-      f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(8000, t + dur);
-      var g = ac.createGain(); g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.25, t + dur);
+      var f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 2;
+      f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(9000, t + dur);
+      var g = ac.createGain(); g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.3, t + dur);
       n.connect(f); f.connect(g); g.connect(drums); g.connect(rev); n.start(t); n.stop(t + dur + 0.02);
     }
-    function bell(t, m, v) { // cloche FM sombre
-      var car = ac.createOscillator(), mod = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain();
-      car.frequency.value = mtof(m); mod.frequency.value = mtof(m) * 3.5;
-      mg.gain.setValueAtTime(mtof(m) * 1.4, t); mg.gain.exponentialRampToValueAtTime(1, t + 0.6);
-      mod.connect(mg); mg.connect(car.frequency);
-      env(g, t, 0.002, v, 1.1);
-      car.connect(g); g.connect(keys);
-      car.start(t); mod.start(t); car.stop(t + 1.2); mod.stop(t + 1.2);
-    }
-    function padChord(t, notes, dur) {
-      var f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1100; f.Q.value = 0.5;
+
+    function bassNote(t, m, dur) {
       var g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.06, t + 0.6);
-      g.gain.setValueAtTime(0.06, t + dur - 0.2); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.4);
-      notes.forEach(function (m) {
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.7, t + 0.004);
+      g.gain.setValueAtTime(0.6, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      [-12, 0, 11].forEach(function (c, k) {
+        var o = ac.createOscillator(); o.type = k === 1 ? 'square' : 'sawtooth';
+        o.frequency.value = mtof(m); o.detune.value = c; o.connect(g); o.start(t); o.stop(t + dur + 0.02);
+      });
+      var sub = ac.createOscillator(); sub.frequency.value = mtof(m - 12);
+      var sg = ac.createGain(); env(sg, t, 0.004, 0.5, dur); sub.connect(sg); sg.connect(bassOut); sub.start(t); sub.stop(t + dur + 0.02);
+      g.connect(bassDrive);
+    }
+    function stab(t, notes) {
+      var g = ac.createGain(); env(g, t, 0.003, 0.35, 0.16);
+      notes.concat([notes[0] + 12]).forEach(function (m) {
         [-9, 9].forEach(function (c) {
-          var o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m - 12); o.detune.value = c;
-          o.connect(f); o.start(t); o.stop(t + dur + 0.5);
+          var o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = c;
+          o.connect(g); o.start(t); o.stop(t + 0.2);
         });
       });
-      f.connect(g); g.connect(pad);
+      g.connect(stabDrive);
+    }
+    function leadNote(t, m, dur) {
+      var g = ac.createGain(); env(g, t, 0.005, 0.4, dur);
+      var f = ac.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 5;
+      f.frequency.setValueAtTime(5000, t); f.frequency.exponentialRampToValueAtTime(900, t + dur);
+      var o = ac.createOscillator(); o.type = 'square'; o.frequency.value = mtof(m);
+      var o2 = ac.createOscillator(); o2.type = 'sawtooth'; o2.frequency.value = mtof(m + 12); o2.detune.value = 6;
+      o.connect(f); o2.connect(f); f.connect(g); g.connect(leadDrive);
+      o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+    }
+    function choir(t, notes, dur) { // nappe « chœur » : scies filtrées en formants (voyelle « a »)
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.35, t + 0.5);
+      g.gain.setValueAtTime(0.35, t + dur - 0.3); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.3);
+      var f1 = ac.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 800; f1.Q.value = 6;
+      var f2 = ac.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 1150; f2.Q.value = 6;
+      notes.forEach(function (m) {
+        [-7, 0, 7].forEach(function (c) {
+          var o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = c;
+          o.connect(f1); o.connect(f2); o.start(t); o.stop(t + dur + 0.4);
+        });
+      });
+      f1.connect(g); f2.connect(g); g.connect(padOut);
     }
 
     function sectionOf(bar) {
@@ -133,50 +145,45 @@
 
     function scheduleStep(n, t) {
       var bar = Math.floor(n / 16), s = n % 16, bi = bar % 8;
-      var sec = sectionOf(bar);
-      var nextSec = sectionOf(bar + 1);
-      var pc = PROG[Math.floor(bar / 2) % 4];        // un accord toutes les 2 mesures
-      var pcNext = PROG[Math.floor((bar + 1) / 2) % 4];
+      var sec = sectionOf(bar), nextSec = sectionOf(bar + 1);
+      var ci = bar % 4;
+      var shift = SHIFT[ci], triad = TRIADS[ci];
       var full = sec !== 'intro' && sec !== 'break';
       var isB = sec === 'B' || sec === 'B2';
 
-      // Nappe sombre (toutes les 2 mesures)
-      if (s === 0 && bar % 2 === 0) padChord(t, pc.chord, STEP * 32);
-
-      // Cloches
-      var motif = isB ? BELLS_B : BELLS;
-      if (sec !== 'A' || bi >= 4) {
-        motif[bar % 2].forEach(function (nn) { if (nn[0] === s) bell(t, nn[1], sec === 'intro' ? 0.22 : 0.18); });
+      // Filtre de basse : s'ouvre pendant l'intro, se referme dans le pont
+      if (s === 0) {
+        var cut = sec === 'intro' ? 300 + bi * 260 : sec === 'break' ? 500 : 2400;
+        bassFilter.frequency.setTargetAtTime(cut, t, 0.3);
       }
 
       // Batterie
-      if (full) {
-        if (s === 8) clap(t, 0.55);
-        // charlestons : croches, avec roulements en fin de phrase
-        var roll = (bi % 4 === 3 && s >= 12) || (isB && bi % 2 === 1 && s >= 10 && s < 12);
-        if (roll) {
-          var div = s >= 14 ? 4 : 3;
-          for (var k = 0; k < div; k++) hat(t + k * STEP / div, 0.1 + k * 0.03);
-        } else if (s % 2 === 0) hat(t, s % 4 === 0 ? 0.16 : 0.1);
-        else if (isB && (s === 5 || s === 13)) hat(t, 0.08);
-        if (s === 10 && bi % 2 === 0) openHat(t, 0.09);
-        // 808 + grosse caisse
-        var pat = isB ? BASS_B : BASS_A;
-        if (pat[s]) {
-          var m = pc.root + (pat[s] === 2 ? 12 : 0);
-          var nextIdx = Object.keys(pat).map(Number).filter(function (x) { return x > s; })[0];
-          var dur = ((nextIdx != null ? nextIdx : 16) - s) * STEP * 0.98;
-          kick(t);
-          bass808(t, m, dur, pat[s] === 3 && bar % 2 === 1 ? pcNext.root : null);
-        }
-      } else if (sec === 'break') {
-        if (s % 4 === 0) hat(t, 0.06);
-        if (s === 0 && bi % 2 === 0) bass808(t, pc.root, STEP * 30);
-      } else if (sec === 'intro' && bi >= 4) {
-        if (s % 2 === 0) hat(t, 0.06 + (bi - 4) * 0.02);
+      if (full || (sec === 'intro' && bi >= 2)) {
+        if (s % 4 === 0) kick(t);
+        if (s % 4 === 2) hat(t, 0.16, true);
+        hat(t, s % 2 ? 0.06 : 0.1, false);
       }
-      // Montée avant le retour des drums
-      if (nextSec !== sec && (nextSec === 'A' || nextSec === 'A2' || nextSec === 'B2') && bi === 7 && s === 0) riser(t, STEP * 16);
+      if (full && (s === 4 || s === 12)) clap(t, 0.6);
+      if (full && bi === 7 && s >= 8 && s % 2 === 0 && nextSec !== sec) clap(t, 0.25 + (s - 8) * 0.04);
+      if (full && bi === 0 && s === 0) crash(t);
+      if (sec === 'break' && bi === 6 && s === 0) riser(t, STEP * 32);
+      if (sec === 'intro' && bi === 7 && s === 0) riser(t, STEP * 16);
+
+      // Basse funky saturée
+      if (sec !== 'break') {
+        RIFF.forEach(function (r) { if (r[0] === s) bassNote(t, r[1] + shift, r[2] * STEP * 0.95); });
+      } else if (s === 0 || s === 8) bassNote(t, 33 + 12 + shift, STEP * 7);
+
+      // Accords « coups de poing »
+      if (full && STABS.indexOf(s) >= 0 && (isB || s !== 3)) stab(t, triad);
+
+      // Lead arpégé dans les refrains
+      if (isB && s % 2 === 0) {
+        var arp = [0, 1, 2, 1, 2, 0, 2, 1];
+        leadNote(t, triad[arp[(s / 2) % 8]] + 12 + (bi >= 4 ? 12 : 0), STEP * 1.8);
+      }
+      // Chœurs : pont + refrains
+      if (s === 0 && (sec === 'break' || isB)) choir(t, triad, STEP * 16);
     }
 
     return {

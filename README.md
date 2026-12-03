@@ -1,6 +1,6 @@
-# 💰 Snam Party — la nuit du braquage
+# 💰 Snam Party
 
-Party game pour **Android TV**, ambiance braquage et ville de nuit en 3D. La TV affiche le jeu, et chaque joueur utilise **son téléphone comme manette**, sans rien installer.
+Party game pour **Android TV**, ambiance club et lasers, thème braquage. La TV affiche le jeu, et chaque joueur utilise **son téléphone comme manette**, sans rien installer.
 
 ## Mini-jeux
 
@@ -20,8 +20,6 @@ Party game pour **Android TV**, ambiance braquage et ville de nuit en 3D. La TV 
 Les jeux 👥 se jouent en deux gangs tirés au hasard (moitié/moitié, parfois 1 contre 3).
 Chaque mini-jeu rapporte du butin 💰 (10 / 6 / 4 / 2). Le plus riche gagne la soirée.
 Le chef 👑 choisit une **partie rapide** (5 jeux, dont 1 en équipes), une **grande partie** (tous les jeux) ou un jeu précis.
-
-Le décor est une **ville de nuit en 3D temps réel** (three.js) : pluie, néons, voitures, caméra qui change selon l'écran. La qualité s'adapte toute seule à la puissance de la TV. Si la TV ne gère pas la 3D, un décor simple la remplace.
 
 ## Installer l'APK sur la TV
 
@@ -73,4 +71,4 @@ tools/run-dev.sh        # Java 8+ requis
 Ouvre ensuite `http://localhost:8080/tv/` (ajoute `?fast` pour accélérer les minuteurs), et la manette sur `http://localhost:8080/phone/`.
 Pour un test automatique, avec 3 téléphones simulés : `python3 tools/e2e_test.py` (nécessite Playwright).
 
-Polices : Montserrat et Anton (SIL Open Font License). 3D : three.js (licence MIT). QR code : bibliothèque de Kazuhiko Arase (licence MIT).
+Polices : Bebas Neue et Space Grotesk (SIL Open Font License). QR code : bibliothèque de Kazuhiko Arase (licence MIT).
