@@ -29,7 +29,7 @@
     SP.state = 'lobby';
     SP.ctx = null;
     document.body.classList.remove('ingame');
-    SP.sfx.music(true, 0.2);
+    SP.sfx.music(true, 0.55, 'lobby');
     renderLobby();
     SP.screenAll(lobbyScreen);
   }
@@ -122,7 +122,7 @@
   function showIntro(g, ids) {
     SP.state = 'intro';
     document.body.classList.add('ingame');
-    SP.sfx.music(true, 0.12);
+    SP.sfx.music(true, 0.5, 'game');
     SP.sfx.whoosh();
     var dur = SP.T(9000);
     SP.view().innerHTML =
@@ -147,7 +147,7 @@
     // Garde uniquement les joueurs encore là
     ids = ids.filter(function (id) { return SP.players[id]; });
     SP.state = 'game';
-    SP.sfx.music(true, 0.07);
+    SP.sfx.music(true, 0.38, 'game');
     var timers = [];
     var ctx = {
       game: g, ids: ids, alive: true, state: {},
@@ -195,7 +195,7 @@
   function showResults(g, scores, labels) {
     SP.state = 'results';
     SP.ctx = null;
-    SP.sfx.music(true, 0.18);
+    SP.sfx.music(true, 0.55, 'lobby');
     // Les joueurs sans score (partis) sont classés derniers.
     var ranked = SP.rank(scores).filter(function (e) { return SP.players[e.id]; });
     ranked.forEach(function (e) {
@@ -237,7 +237,7 @@
   function showFinal() {
     SP.state = 'final';
     document.body.classList.remove('ingame');
-    SP.sfx.music(true, 0.2);
+    SP.sfx.music(true, 0.6, 'lobby');
     var total = SP.rank(SP.list().reduce(function (o, p) { o[p.id] = p.coins; return o; }, {}));
     var podium = [1, 0, 2].map(function (pos) {
       var e = total[pos];

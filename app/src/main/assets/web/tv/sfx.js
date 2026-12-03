@@ -2,7 +2,7 @@
 (function () {
   var SP = window.SP = window.SP || {};
   var ac = null, master = null, musicGain = null, sfxGain = null;
-  var musicOn = false, musicTimer = null, nextNoteTime = 0, step = 0;
+  var musicTimer = null;
 
   function init() {
     if (ac) return true;
@@ -84,80 +84,21 @@
       arp([523, 659, 784, 1047, 784, 1047, 1319], 0.12, { type: 'square', vol: 0.15, dur: 0.22 });
       arp([262, 330, 392, 523], 0.24, { type: 'triangle', vol: 0.2, dur: 0.4 });
     },
-    music: function (on, level) {
+    /** Musique : on/off, volume général, humeur ('lobby' = complète, 'game' = plus discrète). */
+    music: function (on, level, mood) {
       if (!init()) return;
-      var target = on ? (level == null ? 0.22 : level) : 0;
+      var target = on ? (level == null ? 0.5 : level) : 0;
       musicGain.gain.cancelScheduledValues(ac.currentTime);
-      musicGain.gain.setTargetAtTime(target, ac.currentTime, 0.4);
-      if (on && !musicOn) startMusic();
-      musicOn = on || musicOn;
+      musicGain.gain.setTargetAtTime(target, ac.currentTime, 0.5);
+      if (on && !musicTimer && window.SPMusic) startMusic();
+      if (engine && mood) engine.setMood(mood);
     }
   };
 
-  // ---- Boucle synthwave (La mineur : Am – F – C – G), 100 BPM ----
-  var CHORDS = [
-    [57, 60, 64], // Am
-    [53, 57, 60], // F
-    [48, 52, 55], // C
-    [55, 59, 62]  // G
-  ];
-  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-
+  // ---- Musique synthwave moderne (voir shared/music.js) ----
+  var engine = null;
   function startMusic() {
-    if (musicTimer) return;
-    nextNoteTime = ac.currentTime + 0.1;
-    step = 0;
-    var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; lp.connect(musicGain);
-    var sixteenth = 60 / 100 / 4;
-    musicTimer = setInterval(function () {
-      while (nextNoteTime < ac.currentTime + 0.25) {
-        var bar = Math.floor(step / 16) % 4;
-        var s = step % 16;
-        var chord = CHORDS[bar];
-        // Basse en croches
-        if (s % 2 === 0) {
-          var bn = chord[0] - 12 + (s % 4 === 2 ? 12 : 0);
-          note(mtof(bn), sixteenth * 1.8, 'sawtooth', 0.22, nextNoteTime, lp);
-        }
-        // Arpège en doubles croches
-        var arpNote = chord[[0, 1, 2, 1][s % 4]] + 12 + (s >= 8 ? 12 : 0);
-        note(mtof(arpNote), sixteenth * 0.9, 'square', 0.06, nextNoteTime, lp);
-        // Nappe au début de chaque mesure
-        if (s === 0) chord.forEach(function (m) { note(mtof(m + 12), sixteenth * 15, 'triangle', 0.05, nextNoteTime, lp); });
-        // Caisse claire synthétique sur les temps 2 et 4
-        if (s === 4 || s === 12) snare(nextNoteTime);
-        // Grosse caisse
-        if (s === 0 || s === 8) kick(nextNoteTime);
-        nextNoteTime += sixteenth;
-        step++;
-      }
-    }, 50);
-  }
-  function note(freq, dur, type, vol, t, out) {
-    var o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
-  }
-  function kick(t) {
-    var o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.25);
-    g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-    o.connect(g); g.connect(musicGain); o.start(t); o.stop(t + 0.35);
-  }
-  var snareBuf = null;
-  function snare(t) {
-    if (!snareBuf) {
-      var len = Math.floor(ac.sampleRate * 0.25);
-      snareBuf = ac.createBuffer(1, len, ac.sampleRate);
-      var d = snareBuf.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-    }
-    var src = ac.createBufferSource(); src.buffer = snareBuf;
-    var f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1500;
-    var g = ac.createGain(); g.gain.value = 0.18;
-    src.connect(f); f.connect(g); g.connect(musicGain); src.start(t);
+    engine = window.SPMusic.create(ac, musicGain);
+    musicTimer = setInterval(function () { engine.scheduleUntil(ac.currentTime + 0.3); }, 60);
   }
 })();
