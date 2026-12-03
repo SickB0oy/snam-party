@@ -7,7 +7,7 @@
   SP.style(
     '.tug{position:absolute;inset:0}' +
     '.tug .field{position:absolute;left:60px;right:60px;top:300px;height:400px}' +
-    '.tug .zone{position:absolute;top:0;bottom:0;width:6px;background:var(--c);box-shadow:6px 6px 0 var(--c)}' +
+    '.tug .zone{position:absolute;top:0;bottom:0;width:6px;background:var(--c);box-shadow:0 14px 30px rgba(0,0,0,.55)}' +
     '.tug .mid{position:absolute;left:50%;top:-20px;bottom:-20px;width:4px;margin-left:-2px;background:repeating-linear-gradient(180deg,#fff 0 14px,transparent 14px 28px);opacity:.6}' +
     '.tug .rope{position:absolute;left:0;right:0;top:190px;height:16px;transition:transform .15s linear}' +
     '.tug .rope .line{position:absolute;left:180px;right:180px;top:0;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,#ffe45e 0 22px,#ff9e3d 22px 44px);box-shadow:0 0 18px #ffe45e}' +
@@ -19,8 +19,8 @@
   );
 
   var game = SP.games.tug = {
-    id: 'tug', name: 'Tir à la corde', icon: '🪢', color: '#ff9e3d', minPlayers: 2, teams: true,
-    rules: ['<b>Jeu en équipes !</b> Tapez alternativement GAUCHE et DROITE', 'Chaque équipe tire la corde vers son camp', 'Le nœud passe la ligne de votre camp = victoire !'],
+    id: 'tug', name: 'Bras de fer des gangs', icon: '💪', color: '#ff9e3d', minPlayers: 2, teams: true,
+    rules: ['<b>Gang contre gang !</b> Tapez alternativement GAUCHE et DROITE', 'Chaque gang tire la corde vers son camp', 'Le nœud passe la ligne de votre camp = victoire !'],
     phoneRules: 'Tape GAUCHE puis DROITE en alternant, le plus vite possible, pour aider ton équipe !',
 
     start: function (ctx) {
@@ -97,7 +97,7 @@
         var won = winner === t;
         scores[id] = (won ? 1000 : 0) + st.n[id];
         labels[id] = (won ? '🏆 ' : '') + t.name + ' · ' + st.n[id] + ' taps';
-        ctx.screen(id, { s: 'msg', icon: won ? '🏆' : (winner ? '😩' : '🤝'), title: won ? 'Victoire !' : (winner ? 'Perdu…' : 'Égalité'), text: st.n[id] + ' taps pour ton équipe', color: t.color });
+        ctx.screen(id, { s: 'msg', icon: won ? '🏆' : (winner ? '😩' : '🤝'), title: won ? 'Victoire !' : (winner ? 'Perdu…' : 'Égalité'), text: st.n[id] + ' taps pour ton gang', color: t.color });
       });
     });
     ctx.after(SP.T(2500), function () { ctx.finish(scores, labels); });

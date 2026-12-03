@@ -6,7 +6,7 @@
   SP.playlist = [];
   SP.round = 0;
   SP.info = { url: location.origin + '/' };
-  var GAME_ORDER = ['detonator', 'robot', 'rope', 'platforms', 'lookaway', 'tap', 'bomb', 'tug', 'paint'];
+  var GAME_ORDER = ['detonator', 'robot', 'rope', 'platforms', 'lookaway', 'tap', 'bomb', 'split', 'tug', 'paint'];
   var lobbyRemoveTimers = {};
   var flowTimer = null;
 
@@ -30,6 +30,7 @@
     SP.ctx = null;
     document.body.classList.remove('ingame');
     SP.sfx.music(true, 0.5, 'lobby');
+    SP.scene3d.setMode('lobby'); SP.scene3d.setAccent('#ff3d5a');
     renderLobby();
     SP.screenAll(lobbyScreen);
   }
@@ -54,8 +55,8 @@
     SP.view().innerHTML =
       '<div class="lobby">' +
       '  <div class="lobby-left">' +
-      '    <div class="logo"><div class="logo-snam title-font neon flicker" style="--c:var(--pink)">SNAM</div>' +
-      '    <div class="logo-party title-font neon" style="--c:var(--cyan)">PARTY</div></div>' +
+      '    <div class="logo"><div class="logo-snam title-font neon">SNAM</div>' +
+      '    <div class="logo-party title-font">PARTY</div><div class="logo-sub">LA NUIT DU BRAQUAGE</div></div>' +
       '    <div class="join panel" style="--c:var(--cyan)">' +
       '      <div class="qr" id="qr"></div>' +
       '      <div class="join-text"><div class="join-step">1. Connecte-toi au <b>même Wi-Fi</b> que la TV</div>' +
@@ -133,8 +134,8 @@
     var sh = SP.shuffle(ids), n = sh.length;
     var sizeA = (n === 4 && Math.random() < 0.3) ? 1 : Math.floor(n / 2);
     return [
-      { key: 'A', name: 'Équipe ROSE', color: '#ff3d8b', ids: sh.slice(0, sizeA) },
-      { key: 'B', name: 'Équipe TURQUOISE', color: '#23d5c8', ids: sh.slice(sizeA) }
+      { key: 'A', name: 'Gang ROUGE', color: '#ff3d5a', ids: sh.slice(0, sizeA) },
+      { key: 'B', name: 'Gang BLEU', color: '#4c8dff', ids: sh.slice(sizeA) }
     ];
   }
   function teamOf(teams, id) {
@@ -148,6 +149,7 @@
     SP.introTeams = teams;
     document.body.classList.add('ingame');
     SP.sfx.music(true, 0.42, 'game');
+    SP.scene3d.setMode('intro'); SP.scene3d.setAccent(g.color);
     SP.sfx.whoosh();
     var dur = SP.T(9000);
     SP.view().innerHTML =
@@ -179,6 +181,7 @@
     ids = ids.filter(function (id) { return SP.players[id]; });
     SP.state = 'game';
     SP.sfx.music(true, 0.32, 'game');
+    SP.scene3d.setMode('game');
     var timers = [];
     var ctx = {
       game: g, ids: ids, alive: true, state: {},
@@ -236,6 +239,7 @@
     SP.state = 'results';
     SP.ctx = null;
     SP.sfx.music(true, 0.5, 'lobby');
+    SP.scene3d.setMode('results');
     // Les joueurs sans score (partis) sont classés derniers.
     var ranked = SP.rank(scores).filter(function (e) { return SP.players[e.id]; });
     ranked.forEach(function (e) {
@@ -249,7 +253,7 @@
         '<div class="res-rank">' + (medals[e.rank] || (e.rank + 1)) + '</div>' +
         SP.avatarHtml(p, 72) + '<div class="res-name">' + SP.esc(p.name) + '</div>' +
         '<div class="res-label">' + SP.esc(labels[e.id] != null ? labels[e.id] : e.score) + '</div>' +
-        '<div class="res-coins">+' + e.coins + ' 🪙</div></div>';
+        '<div class="res-coins">+' + e.coins + ' 💰</div></div>';
     }).join('');
     SP.view().innerHTML =
       '<div class="results">' +
@@ -278,6 +282,7 @@
     SP.state = 'final';
     document.body.classList.remove('ingame');
     SP.sfx.music(true, 0.55, 'lobby');
+    SP.scene3d.setMode('final'); SP.scene3d.setAccent('#f2c14e');
     var total = SP.rank(SP.list().reduce(function (o, p) { o[p.id] = p.coins; return o; }, {}));
     var podium = [1, 0, 2].map(function (pos) {
       var e = total[pos];
@@ -285,13 +290,13 @@
       var p = SP.players[e.id];
       return '<div class="pod pod' + (pos + 1) + '" style="--c:' + p.color + '">' +
         '<div class="pod-player">' + (e.rank === 0 ? '<div class="crown">👑</div>' : '') + SP.avatarHtml(p, pos === 0 ? 150 : 110) +
-        '<div class="pod-name">' + SP.esc(p.name) + '</div><div class="pod-coins">🪙 ' + p.coins + '</div></div>' +
+        '<div class="pod-name">' + SP.esc(p.name) + '</div><div class="pod-coins">💰 ' + p.coins + '</div></div>' +
         '<div class="pod-block"><span>' + (e.rank + 1) + '</span></div></div>';
     }).join('');
     var others = total.slice(3).map(function (e) {
       var p = SP.players[e.id];
       return '<div class="other" style="--c:' + p.color + '">' + (e.rank + 1) + '. ' + SP.avatarHtml(p, 44) + ' ' +
-        SP.esc(p.name) + ' · 🪙 ' + p.coins + '</div>';
+        SP.esc(p.name) + ' · 💰 ' + p.coins + '</div>';
     }).join('');
     var winner = total[0] ? SP.players[total[0].id] : null;
     SP.view().innerHTML =

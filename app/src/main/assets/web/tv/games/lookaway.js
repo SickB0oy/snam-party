@@ -16,7 +16,7 @@
     'transition:transform .25s;filter:drop-shadow(0 0 40px var(--purple))}' +
     '.look .eyes{position:absolute;left:50%;top:360px;width:0;height:0}' +
     '.look .beam{position:absolute;left:50%;top:360px;width:520px;height:22px;margin-top:-11px;transform-origin:0 50%;opacity:0;' +
-    'background:linear-gradient(90deg,var(--purple),transparent);box-shadow:0 0 30px var(--purple);transition:opacity .2s}' +
+    'background:linear-gradient(90deg,rgba(255,61,90,.8),transparent);box-shadow:0 0 30px var(--purple);transition:opacity .2s}' +
     '.look .beam.on{opacity:1}' +
     '.look .msg{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:56px;font-weight:900}' +
     '.look .players{position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:26px}' +
@@ -26,10 +26,10 @@
   );
 
   var game = SP.games.lookaway = {
-    id: 'lookaway', name: 'Regarde ailleurs', icon: '👻', color: '#b967ff', minPlayers: 1,
-    rules: ['Choisis en secret une direction sur ton téléphone', 'Puis le fantôme tourne la tête… S\'il regarde du même côté que toi, perdu !',
+    id: 'lookaway', name: 'Caméra de surveillance', icon: '📹', color: '#8f5bff', minPlayers: 1,
+    rules: ['Choisis en secret où te cacher sur ton téléphone', 'Puis la caméra pivote… Si elle filme ton côté, tu es repéré !',
       ROUNDS + ' manches : chaque manche survécue rapporte 1 point'],
-    phoneRules: 'Choisis une direction avant la fin du temps. Évite le regard du fantôme !',
+    phoneRules: 'Choisis une direction avant la fin du temps. Échappe à la caméra !',
 
     start: function (ctx) {
       var st = ctx.state;
@@ -37,7 +37,7 @@
       ctx.ids.forEach(function (id) { st.pts[id] = 0; });
       st.round = 0;
       SP.view().innerHTML = '<div class="look"><div class="g-head" style="--c:' + game.color + '"><div class="tag">Manche <span class="num">1</span> / ' + ROUNDS + '</div>' + SP.timerHtml() + '</div>' +
-        '<div class="beam"></div><div class="ghost">👻</div><div class="msg"></div>' +
+        '<div class="beam"></div><div class="ghost">📹</div><div class="msg"></div>' +
         '<div class="players">' + ctx.players().map(function (p) {
           return '<div class="p" data-id="' + p.id + '"><div class="d"></div>' + SP.avatarHtml(p, 76) + '<span>' + SP.esc(p.name) + '</span><span class="pt">0</span></div>';
         }).join('') + '</div></div>';
@@ -67,7 +67,7 @@
       el.classList.remove('caught'); el.querySelector('.d').textContent = '';
     });
     var nonce = Math.floor(Math.random() * 1e9);
-    ctx.screenAll({ s: 'buttons', title: 'Où regardes-tu ?', sub: 'Tu peux changer jusqu\'à la fin du temps', layout: 'cross', once: false, k: nonce, buttons: DIRS });
+    ctx.screenAll({ s: 'buttons', title: 'Où te caches-tu ?', sub: 'Tu peux changer jusqu\'à la fin du temps', layout: 'cross', once: false, k: nonce, buttons: DIRS });
     var left = 5;
     var tEl = SP.$('.timer span'); tEl.textContent = left;
     var tick = ctx.every(SP.T(1000), function () {
@@ -82,7 +82,7 @@
     var dir = SP.pick(DIRS).id;
     var ghost = SP.$('.look .ghost');
     var o = OFFSET[dir];
-    ctx.screenAll({ s: 'msg', icon: '👻', title: '…', text: 'Le fantôme se retourne !', color: '#b967ff' });
+    ctx.screenAll({ s: 'msg', icon: '📹', title: '…', text: 'La caméra pivote !', color: '#8f5bff' });
     SP.$('.look .msg').textContent = '3… 2… 1…';
     // Petite feinte avant de choisir
     var fake = OFFSET[SP.pick(DIRS).id];
@@ -102,7 +102,7 @@
         if (c === dir) {
           caught.push(id);
           if (el) el.classList.add('caught');
-          ctx.screen(id, { s: 'msg', icon: '😱', title: 'Repéré !', text: 'Le fantôme regardait du même côté…', color: '#ff3b5c', vibrate: 250 });
+          ctx.screen(id, { s: 'msg', icon: '😱', title: 'Repéré !', text: 'La caméra t\'a filmé…', color: '#ff3b5c', vibrate: 250 });
         } else {
           st.pts[id]++;
           if (el) el.querySelector('.pt').textContent = st.pts[id];

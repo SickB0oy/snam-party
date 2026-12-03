@@ -2,10 +2,10 @@
 (function () {
   var SP = window.SP;
   var PLAT = [
-    { id: 'rouge', name: 'ROUGE', color: '#ff4d5e' },
-    { id: 'bleu', name: 'BLEU', color: '#3d8bff' },
-    { id: 'jaune', name: 'JAUNE', color: '#ffd23f' },
-    { id: 'vert', name: 'VERT', color: '#3ddc84' }
+    { id: 'rouge', name: 'ROUGE', color: '#ff3d5a' },
+    { id: 'bleu', name: 'BLEU', color: '#4c8dff' },
+    { id: 'jaune', name: 'JAUNE', color: '#f2c14e' },
+    { id: 'vert', name: 'VERT', color: '#3ee08f' }
   ];
   var MAX_ROUNDS = 12;
 
@@ -13,18 +13,18 @@
     '.plat{position:absolute;inset:0}' +
     '.plat .call{position:absolute;left:0;right:0;top:120px;text-align:center;font-size:120px;height:150px}' +
     '.plat .pads{position:absolute;left:100px;right:100px;top:420px;display:flex;justify-content:space-between}' +
-    '.plat .pad{position:relative;width:380px;height:70px;border-radius:50%;background:var(--c);box-shadow:6px 6px 0 var(--c),inset 0 -12px 0 rgba(0,0,0,.35);transition:transform .7s ease-in,opacity .7s}' +
+    '.plat .pad{position:relative;width:380px;height:70px;border-radius:6px;transform:perspective(600px) rotateX(55deg);background:var(--c);box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 -12px 0 rgba(0,0,0,.35);transition:transform .7s ease-in,opacity .7s}' +
     '.plat .pad.fall{transform:translateY(500px) scale(.6);opacity:0}' +
-    '.plat .pad.safe{box-shadow:6px 6px 0 var(--c),0 0 20px #fff,inset 0 -12px 0 rgba(0,0,0,.35)}' +
+    '.plat .pad.safe{box-shadow:0 14px 30px rgba(0,0,0,.55),0 0 20px #fff,inset 0 -12px 0 rgba(0,0,0,.35)}' +
     '.plat .pad .on{position:absolute;left:0;right:0;bottom:50px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px}' +
     '.plat .out{position:absolute;left:0;right:0;top:800px;display:flex;justify-content:center;gap:16px;opacity:.5}'
   );
 
   var game = SP.games.platforms = {
-    id: 'platforms', name: 'Plateformes', icon: '🟪', color: '#ffe45e', minPlayers: 1,
-    rules: ['La TV annonce une couleur : touche-la vite sur ton téléphone', 'Lis bien le MOT, pas la couleur dans laquelle il est écrit !',
-      'Les autres plateformes s\'effondrent… Le temps raccourcit à chaque manche'],
-    phoneRules: 'Lis le MOT affiché sur la TV et touche la plateforme de cette couleur. Attention aux pièges !',
+    id: 'platforms', name: 'Code couleur', icon: '🚨', color: '#23d5c8', minPlayers: 1,
+    rules: ['Le système de sécurité annonce une couleur : saute vite sur la bonne dalle', 'Lis bien le MOT, pas la couleur dans laquelle il est écrit !',
+      'Les autres dalles s\'ouvrent sous tes pieds… Le temps raccourcit à chaque manche'],
+    phoneRules: 'Lis le MOT affiché sur la TV et touche la dalle de cette couleur. Attention aux pièges !',
 
     start: function (ctx) {
       var st = ctx.state;
@@ -86,12 +86,12 @@
     var call = SP.$('.plat .call');
     call.textContent = target.name;
     call.style.color = ink.color;
-    call.style.textShadow = '0 6px 0 #1e2a5a, 3px 0 0 #fff, -3px 0 0 #fff, 0 3px 0 #fff, 0 -3px 0 #fff';
+    call.style.textShadow = '0 0 30px rgba(0,0,0,.9), 0 4px 0 rgba(0,0,0,.6)';
     SP.sfx.go();
     var order = SP.shuffle(PLAT);
     var nonce = Math.floor(Math.random() * 1e9);
     st.alive.forEach(function (id) {
-      ctx.screen(id, { s: 'buttons', title: '', sub: 'Touche la bonne plateforme !', layout: 'grid', once: false, k: nonce, sel: st.where[id],
+      ctx.screen(id, { s: 'buttons', title: '', sub: 'Touche la bonne dalle !', layout: 'grid', once: false, k: nonce, sel: st.where[id],
         buttons: order.map(function (p) { return { id: p.id, label: p.name, color: p.color }; }) });
     });
     var dur = Math.max(1100, 3200 - st.round * 180);

@@ -22,7 +22,7 @@ body { background: #000; }
   display: flex; align-items: center; gap: 12px;
   padding: 8px 20px 8px 8px; border-radius: 6px;
   background: rgba(12,10,22,.85);
-  border: 2px solid #fff; box-shadow: 6px 6px 0 var(--c);
+  border: 2px solid rgba(255,255,255,.22); box-shadow: 0 14px 30px rgba(0,0,0,.55);
   transition: opacity .3s;
 }
 .chip.off { opacity: .35; filter: grayscale(.7); }
@@ -44,7 +44,7 @@ body { background: #000; }
 #feedback { display: flex; flex-direction: column; align-items: center; padding-top: 28px; gap: 12px; }
 .toast {
   font-size: 32px; font-weight: 700; padding: 14px 34px; border-radius: 50px;
-  background: rgba(12,10,22,.92); border: 2px solid #fff; box-shadow: 6px 6px 0 var(--c);
+  background: rgba(12,10,22,.92); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 14px 30px rgba(0,0,0,.55);
   animation: toastin .35s ease-out; transition: opacity .5s, transform .5s;
 }
 .toast.out { opacity: 0; transform: translateY(-20px); }
@@ -58,7 +58,7 @@ body { background: #000; }
 .logo-snam { font-size: 150px; }
 .logo-party { font-size: 112px; letter-spacing: .14em; margin-left: .14em; }
 .join { display: flex; gap: 30px; padding: 26px; align-items: center; }
-.qr { width: 300px; height: 300px; border-radius: 18px; overflow: hidden; flex: none; border: 5px solid #fff; box-shadow: 0 6px 0 rgba(0,0,0,.3); }
+.qr { width: 300px; height: 300px; border-radius: 18px; overflow: hidden; flex: none; border: 2px solid rgba(255,255,255,.22); box-shadow: 0 6px 0 rgba(0,0,0,.3); }
 .qr canvas { width: 300px; height: 300px; display: block; image-rendering: pixelated; }
 .join-text { font-size: 26px; display: flex; flex-direction: column; gap: 12px; }
 .join-step { opacity: .9; }
@@ -72,7 +72,7 @@ body { background: #000; }
   border: 4px dashed rgba(255,255,255,.8); background: rgba(12,10,22,.55);
 }
 .slot.filled {
-  border: 3px solid #fff; background: rgba(12,10,22,.8); box-shadow: 6px 6px 0 var(--c);
+  border: 2px solid rgba(255,255,255,.22); background: rgba(12,10,22,.8); box-shadow: 0 14px 30px rgba(0,0,0,.55);
   animation: popin .45s cubic-bezier(.2, 1.6, .4, 1);
 }
 .slot.off { opacity: .4; }
@@ -86,11 +86,11 @@ body { background: #000; }
 /* ---------- Intro mini-jeu ---------- */
 .intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
 .intro-step { font-size: 34px; font-weight: 800; letter-spacing: .3em; color: var(--yellow); }
-.intro-icon { font-size: 170px; animation: bob 1.6s ease-in-out infinite; filter: drop-shadow(6px 6px 0 var(--c)); }
+.intro-icon { font-size: 170px; animation: bob 1.6s ease-in-out infinite; filter: drop-shadow(0 14px 30px rgba(0,0,0,.55)); }
 @keyframes bob { 50% { transform: translateY(-16px) rotate(4deg); } }
 .intro-name { font-size: 120px; }
 .intro-rules { padding: 26px 50px; font-size: 36px; display: flex; flex-direction: column; gap: 14px; max-width: 1400px; }
-.intro-bar { width: 900px; height: 22px; border-radius: 14px; background: rgba(255,255,255,.55); border: 4px solid #fff; box-shadow: 0 6px 0 rgba(0,0,0,.3); overflow: hidden; margin-top: 16px; }
+.intro-bar { width: 900px; height: 22px; border-radius: 14px; background: rgba(255,255,255,.55); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 6px 0 rgba(0,0,0,.3); overflow: hidden; margin-top: 16px; }
 .intro-bar i { display: block; height: 100%; width: 100%; background: var(--c); transition-property: width; transition-timing-function: linear; }
 
 /* ---------- Résultats ---------- */
@@ -123,7 +123,7 @@ body { background: #000; }
 .pod-block {
   width: 100%; border-radius: 18px 18px 0 0; display: flex; justify-content: center; padding-top: 20px;
   background: linear-gradient(180deg, var(--c), rgba(12,10,22,.95));
-  border: 3px solid var(--c); border-bottom: none; box-shadow: 6px 6px 0 var(--c);
+  border: 3px solid var(--c); border-bottom: none; box-shadow: 0 14px 30px rgba(0,0,0,.55);
   font-size: 90px; font-weight: 900; font-style: italic;
 }
 .pod1 .pod-block { height: 260px; }
@@ -138,12 +138,12 @@ body { background: #000; }
 .g-head .tag { color: var(--c); letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0,0,0,.45); }
 .timer {
   width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 56px; font-weight: 900; border: 5px solid #fff; box-shadow: 6px 6px 0 var(--c), inset 0 -6px 0 rgba(0,0,0,.15);
+  font-size: 56px; font-weight: 900; border: 2px solid rgba(255,255,255,.22); box-shadow: 0 14px 30px rgba(0,0,0,.55), inset 0 -6px 0 rgba(0,0,0,.15);
   background: rgba(12,10,22,.8);
 }
 .timer.hurry { --c: var(--red); animation: shake .3s infinite; }
 @keyframes shake { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
-.tbar { position: absolute; left: 60px; right: 60px; top: 110px; height: 18px; border-radius: 12px; background: rgba(255,255,255,.55); border: 3px solid #fff; overflow: hidden; }
+.tbar { position: absolute; left: 60px; right: 60px; top: 110px; height: 18px; border-radius: 12px; background: rgba(255,255,255,.55); border: 2px solid rgba(255,255,255,.22); overflow: hidden; }
 .tbar i { display: block; height: 100%; width: 100%; background: var(--c); transition-property: width; transition-timing-function: linear; }
 .answered { display: flex; gap: 12px; justify-content: center; }
 .answered > span { transition: opacity .3s, transform .3s; }
@@ -163,3 +163,31 @@ body { background: #000; }
 .intro-icon { font-size: 130px; }
 .intro-name { font-size: 130px; line-height: 1; }
 .intro-rules { font-size: 32px; }
+
+/* ---------- Thème braquage cinématique ---------- */
+#view { text-shadow: 0 2px 6px rgba(0,0,0,.85); }
+.logo { transform: none; text-align: left; margin: 10px 0 36px; line-height: .86; align-self: flex-start; }
+.logo-snam { font-size: 190px; color: #fff; }
+.logo-party { font-size: 120px; color: var(--red); letter-spacing: .32em; }
+.logo-sub { font-family: Anton, Impact, sans-serif; font-size: 30px; letter-spacing: .5em; color: var(--gold); margin-top: 18px; }
+.lobby-title { font-size: 60px; }
+.slot { border-radius: 4px; border: 2px dashed rgba(255,255,255,.25); background: rgba(8,8,14,.6); }
+.slot.filled { border: 1px solid rgba(255,255,255,.2); border-left: 5px solid var(--c); background: rgba(8,8,14,.82); box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+.slot-empty { color: rgba(255,255,255,.25); font-family: Anton, Impact, sans-serif; font-weight: 400; }
+.chip { border-radius: 4px; background: rgba(8,8,14,.88); border: 1px solid rgba(255,255,255,.18); border-left: 4px solid var(--c); box-shadow: 0 10px 24px rgba(0,0,0,.6); }
+.chip-coins { color: var(--gold); }
+#bar { background: linear-gradient(180deg, rgba(5,5,10,0), rgba(5,5,10,.92) 45%); }
+.lobby-hint { border-radius: 4px; background: rgba(8,8,14,.8); border: 1px solid rgba(255,255,255,.18); font-weight: 600; letter-spacing: .04em; }
+.qr { border: 6px solid #fff; border-radius: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+.join-url { color: var(--gold); }
+.intro-step { color: var(--gold); letter-spacing: .5em; font-family: Anton, Impact, sans-serif; font-weight: 400; }
+.intro-icon { filter: drop-shadow(0 10px 30px rgba(0,0,0,.8)); }
+.intro-bar { height: 6px; border: none; background: rgba(255,255,255,.15); box-shadow: none; border-radius: 3px; }
+.tbar { height: 6px; border: none; background: rgba(255,255,255,.15); }
+.timer { border: 3px solid var(--c); background: rgba(8,8,14,.85); box-shadow: 0 10px 24px rgba(0,0,0,.6); font-family: Anton, Impact, sans-serif; font-weight: 400; }
+.g-head .tag { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .25em; color: #fff; }
+.res-row { background: rgba(255,255,255,.05); border-radius: 3px; }
+.res-coins { color: var(--gold); text-shadow: none; }
+.pod-block { border-radius: 4px 4px 0 0; background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(8,8,14,.95)); border: 1px solid rgba(255,255,255,.2); border-top: 6px solid var(--c); font-family: Anton, Impact, sans-serif; font-weight: 400; font-style: normal; }
+.toast { border-radius: 4px; background: rgba(8,8,14,.92); border: 1px solid rgba(255,255,255,.2); border-left: 5px solid var(--c); box-shadow: 0 14px 30px rgba(0,0,0,.6); }
+.flash { font-family: Anton, Impact, sans-serif; }

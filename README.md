@@ -1,26 +1,27 @@
-# 🎉 Snam Party
+# 💰 Snam Party — la nuit du braquage
 
-Party game ambiance « Miami by night » pour **Android TV** : la TV affiche le jeu, et chaque joueur utilise **son téléphone comme manette**, sans rien installer.
+Party game pour **Android TV**, ambiance braquage et ville de nuit en 3D. La TV affiche le jeu, et chaque joueur utilise **son téléphone comme manette**, sans rien installer.
 
 ## Mini-jeux
 
-Mécaniques inspirées des grands classiques des party games, dans un univers original.
-
 | | Jeu | Principe |
 |---|---|---|
-| 🧨 | **Détonateur** | Chacun son tour choisit un détonateur ; l'un d'eux est piégé. Le dernier survivant gagne (2 joueurs min.) |
-| 🤖 | **Le Robot a dit** | Lever le bon drapeau selon l'ordre, malgré les pièges du robot |
-| ⭕ | **Saute-corde** | Sauter au bon moment, la corde accélère |
-| 🟪 | **Plateformes** | Rejoindre la couleur annoncée : lis le MOT, pas sa couleur ! |
-| 👻 | **Regarde ailleurs** | Choisir une direction différente de celle du fantôme |
-| 🏁 | **Course turbo** | Taper GAUCHE / DROITE en alternance pour avancer |
-| 💣 | **Bombe surprise** | Patate chaude : refiler la bombe avant l'explosion (2 joueurs min.) |
-| 🪢 | **Tir à la corde** 👥 | En équipes : tapez pour tirer la corde dans votre camp |
-| 🎨 | **Guerre des couleurs** 👥 | En équipes : peignez le plus de cases à votre couleur |
+| ✂️ | **Coupe le fil** | Chacun son tour coupe un fil de la bombe : un seul est piégé (2 joueurs min.) |
+| 🕴️ | **Les ordres du boss** | Obéir à l'ordre affiché malgré les pièges du boss |
+| 🔴 | **Rayons laser** | Sauter par-dessus le laser de sécurité, qui accélère |
+| 🚨 | **Code couleur** | Rejoindre la dalle annoncée : lis le MOT, pas sa couleur |
+| 📹 | **Caméra de surveillance** | Se cacher hors du champ de la caméra |
+| 🚓 | **Course-poursuite** | Taper GAUCHE / DROITE en alternance pour semer les flics |
+| 📦 | **Colis piégé** | Patate chaude : refiler le colis avant l'explosion (2 joueurs min.) |
+| 🤝 | **Partager ou voler** | Par duos : négocier, puis partager ou voler le butin en secret (2 joueurs min.) |
+| 💪 | **Bras de fer des gangs** 👥 | En équipes : tapez pour tirer la corde dans votre camp |
+| 🗺️ | **Guerre de territoire** 👥 | En équipes : prenez le contrôle d'un maximum de quartiers |
 
-Les jeux 👥 se jouent en deux équipes tirées au hasard (moitié/moitié, parfois 1 contre 3).
-Chaque mini-jeu rapporte des pièces 🪙 (10 / 6 / 4 / 2). Le meilleur total gagne la soirée.
+Les jeux 👥 se jouent en deux gangs tirés au hasard (moitié/moitié, parfois 1 contre 3).
+Chaque mini-jeu rapporte du butin 💰 (10 / 6 / 4 / 2). Le plus riche gagne la soirée.
 Le chef 👑 choisit une **partie rapide** (5 jeux, dont 1 en équipes), une **grande partie** (tous les jeux) ou un jeu précis.
+
+Le décor est une **ville de nuit en 3D temps réel** (three.js) : pluie, néons, voitures, caméra qui change selon l'écran. La qualité s'adapte toute seule à la puissance de la TV. Si la TV ne gère pas la 3D, un décor simple la remplace.
 
 ## Installer l'APK sur la TV
 
@@ -72,4 +73,4 @@ tools/run-dev.sh        # Java 8+ requis
 Ouvre ensuite `http://localhost:8080/tv/` (ajoute `?fast` pour accélérer les minuteurs), et la manette sur `http://localhost:8080/phone/`.
 Pour un test automatique, avec 3 téléphones simulés : `python3 tools/e2e_test.py` (nécessite Playwright).
 
-Polices : Montserrat et Anton (SIL Open Font License). QR code : bibliothèque de Kazuhiko Arase (licence MIT).
+Polices : Montserrat et Anton (SIL Open Font License). 3D : three.js (licence MIT). QR code : bibliothèque de Kazuhiko Arase (licence MIT).

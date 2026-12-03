@@ -3,7 +3,7 @@
   var SP = window.SP;
   var MAX_ORDERS = 14;
   var LIVES = 2;
-  var FLAGS = { L: { name: 'ROUGE', color: '#ff4d5e' }, R: { name: 'BLEU', color: '#3d8bff' } };
+  var FLAGS = { L: { name: 'ROUGE', color: '#ff3d5a' }, R: { name: 'BLEU', color: '#4c8dff' } };
 
   SP.style(
     '.robot{position:absolute;inset:0}' +
@@ -11,7 +11,7 @@
     '.robot .bot .face{position:absolute;left:200px;top:40px;font-size:200px;line-height:1}' +
     '.robot .flag{position:absolute;top:120px;width:200px;height:260px;transform-origin:50% 100%;transition:transform .18s}' +
     '.robot .flag .pole{position:absolute;left:96px;bottom:0;width:8px;height:240px;background:#ddd}' +
-    '.robot .flag .cloth{position:absolute;left:104px;top:20px;width:110px;height:80px;background:var(--c);box-shadow:6px 6px 0 var(--c)}' +
+    '.robot .flag .cloth{position:absolute;left:104px;top:20px;width:110px;height:80px;background:var(--c);box-shadow:0 14px 30px rgba(0,0,0,.55)}' +
     '.robot .flag.L{left:0;transform:rotate(-55deg)}.robot .flag.R{right:0;transform:rotate(55deg)}' +
     '.robot .flag.up{transform:rotate(0)}' +
     '.robot .order{position:absolute;left:0;right:0;top:620px;text-align:center;font-size:96px}' +
@@ -23,10 +23,10 @@
   );
 
   var game = SP.games.robot = {
-    id: 'robot', name: 'Le Robot a dit', icon: '🤖', color: '#05d9e8', minPlayers: 1,
-    rules: ['Le robot donne un ordre : « ROUGE ! », « BLEU ! » ou « PAS ROUGE ! »', 'Touche le bon drapeau sur ton téléphone avant la fin du temps',
-      'Attention : le robot lève parfois le mauvais drapeau pour te piéger ! ' + LIVES + ' vies.'],
-    phoneRules: 'Écoute l\'ordre affiché sur la TV (pas ce que fait le robot !) et touche le bon drapeau.',
+    id: 'robot', name: 'Les ordres du boss', icon: '🕴️', color: '#f2c14e', minPlayers: 1,
+    rules: ['Le boss donne un ordre : « ROUGE ! », « BLEU ! » ou « PAS ROUGE ! »', 'Touche le bon drapeau sur ton téléphone avant la fin du temps',
+      'Attention : le boss lève parfois le mauvais drapeau pour te piéger ! ' + LIVES + ' vies.'],
+    phoneRules: 'Obéis à l\'ordre affiché sur la TV (pas à ce que fait le boss !) et touche le bon drapeau.',
 
     start: function (ctx) {
       var st = ctx.state;
@@ -36,7 +36,7 @@
       SP.view().innerHTML =
         '<div class="robot"><div class="g-head" style="--c:' + game.color + '"><div class="tag">Ordre <span class="num">0</span> / ' + MAX_ORDERS + '</div><div></div></div>' +
         '<div class="bot"><div class="flag L" style="--c:' + FLAGS.L.color + '"><div class="pole"></div><div class="cloth"></div></div>' +
-        '<div class="face">🤖</div>' +
+        '<div class="face">🕴️</div>' +
         '<div class="flag R" style="--c:' + FLAGS.R.color + '"><div class="pole"></div><div class="cloth"></div></div></div>' +
         '<div class="order title-font neon" style="--c:var(--purple)">PRÊTS ?</div>' +
         '<div class="players">' + ctx.players().map(function (p) {

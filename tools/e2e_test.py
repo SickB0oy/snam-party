@@ -73,7 +73,7 @@ def bot(page, i, tv, state):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--autoplay-policy=no-user-gesture-required"])
+    browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--autoplay-policy=no-user-gesture-required", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
     tvctx = browser.new_context(viewport={"width": 1280, "height": 720})
     tv = tvctx.new_page()
     log_errors(tv, "tv")

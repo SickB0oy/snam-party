@@ -5,8 +5,8 @@
   SP.fast = /[?&]fast/.test(location.search);           // ?fast : timers accélérés (tests)
   SP.T = function (ms) { return SP.fast ? Math.round(ms * 0.25) : ms; };
 
-  SP.COLORS = ['#ff4d5e', '#3d8bff', '#ffd23f', '#3ddc84', '#9b6bff', '#ff9a3c', '#ff5fa2', '#2ec5ff'];
-  SP.AVATARS = ['👾', '🤖', '👽', '🦊', '🐱', '🐸', '🦄', '💀', '🐙', '🦖', '🐼', '👻', '🐯', '🦉', '🍕', '🌵'];
+  SP.COLORS = ['#ff3d5a', '#4c8dff', '#f2c14e', '#3ee08f', '#8f5bff', '#ff8a3d', '#ff3d8b', '#23d5c8'];
+  SP.AVATARS = ['😎', '🥷', '🕵️', '🤑', '😈', '💀', '🤠', '👽', '🤖', '🦊', '🐺', '🦁', '🐍', '🦅', '🎩', '🔥'];
   SP.MAX_PLAYERS = 8;
   SP.COINS = [10, 6, 4, 2, 2, 2, 2, 2];
 
@@ -161,7 +161,7 @@
       return '<div class="chip' + (p.connected ? '' : ' off') + '" style="--c:' + p.color + '">' +
         SP.avatarHtml(p, 64) +
         '<div class="chip-info"><div class="chip-name">' + (p.vip ? '👑 ' : '') + SP.esc(p.name) + '</div>' +
-        '<div class="chip-coins">🪙 ' + p.coins + '</div></div></div>';
+        '<div class="chip-coins">💰 ' + p.coins + '</div></div></div>';
     }).join('');
     bar.innerHTML = html;
     bar.classList.toggle('empty', SP.list().length === 0);

@@ -11,10 +11,10 @@
   );
 
   var game = SP.games.rope = {
-    id: 'rope', name: 'Saute-corde', icon: '⭕', color: '#ff4d5e', minPlayers: 1,
-    rules: ['Une corde géante tourne autour des joueurs', 'Touche « SAUTE ! » sur ton téléphone juste avant qu\'elle passe sous tes pieds',
-      'Elle accélère à chaque tour — le dernier debout gagne'],
-    phoneRules: 'Regarde la corde sur la TV et touche SAUTE juste avant qu\'elle passe en bas !',
+    id: 'rope', name: 'Rayons laser', icon: '🔴', color: '#ff3d5a', minPlayers: 1,
+    rules: ['Un laser de sécurité balaie la salle des coffres', 'Touche « SAUTE ! » sur ton téléphone juste avant qu\'il passe sous tes pieds',
+      'Il accélère à chaque passage : le dernier qui ne déclenche pas l\'alarme gagne'],
+    phoneRules: 'Regarde le laser sur la TV et touche SAUTE juste avant qu\'il passe en bas !',
 
     start: function (ctx) {
       var st = ctx.state;
@@ -83,14 +83,14 @@
     var y = 330 - Math.cos(a) * 300; // en haut (30) → en bas (630)
     var depth = Math.sin(a); // >0 : devant les joueurs
     function rope() {
-      g.strokeStyle = '#ff3d8b'; g.lineWidth = 12; g.shadowColor = 'rgba(30,42,90,.4)'; g.shadowBlur = 0;
+      g.strokeStyle = '#ff2a3d'; g.lineWidth = 7; g.shadowColor = '#ff2a3d'; g.shadowBlur = 24;
       g.beginPath(); g.moveTo(90, 330); g.quadraticCurveTo(W / 2, 2 * y - 330, W - 90, 330); g.stroke();
       g.shadowBlur = 0;
     }
     if (depth < 0) rope();
     // tourneurs
     g.font = '90px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('🤖', 60, 340); g.fillText('🤖', W - 60, 340);
+    g.fillText('📡', 60, 340); g.fillText('📡', W - 60, 340);
     // joueurs
     ctx.ids.forEach(function (id) {
       var p = SP.players[id]; if (!p) return;
@@ -134,8 +134,8 @@
         st.alive = st.alive.filter(function (x) { return x !== id; });
         st.out.push(id);
         var p = SP.players[id];
-        if (p) SP.toast('🪢 ' + SP.nameHtml(p) + ' s\'est pris la corde !', 'var(--red)');
-        ctx.screen(id, { s: 'msg', icon: '🪢', title: 'Pris dans la corde !', text: st.jumps[id] + ' sauts réussis.', color: '#ff3b5c', vibrate: 250 });
+        if (p) SP.toast('🚨 ' + SP.nameHtml(p) + ' a déclenché l\'alarme !', 'var(--red)');
+        ctx.screen(id, { s: 'msg', icon: '🚨', title: 'Alarme déclenchée !', text: st.jumps[id] + ' sauts réussis.', color: '#ff3b5c', vibrate: 250 });
       });
     } else {
       SP.sfx.tick(false);

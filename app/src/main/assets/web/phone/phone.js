@@ -238,7 +238,7 @@
     // ---------------------------------------------------- Guerre des couleurs
     paint: function (s) {
       var cells = s.cells.split('');
-      var html = '<div class="qhead" style="color:' + s.colors[s.mine] + '">' + esc(s.teamName || '') + ' : peins !</div>' +
+      var html = '<div class="qhead" style="color:' + s.colors[s.mine] + '">' + esc(s.teamName || '') + ' : prends des quartiers !</div>' +
         '<div class="pgrid" style="grid-template-columns:repeat(' + s.cols + ',1fr)">';
       for (var i = 0; i < cells.length; i++) html += '<div class="pcell" data-i="' + i + '"></div>';
       app.innerHTML = html + '</div><div class="pscore"></div>';
@@ -299,8 +299,8 @@
         '<div class="big-icon">' + medal + '</div>' +
         '<div class="h1 neon">' + (s.rank ? s.rank + (s.rank === 1 ? 'er' : 'e') + ' place' : 'Pas joué') + '</div>' +
         '<div class="sub">' + s.icon + ' ' + esc(s.game) + ' · ' + esc(s.label) + '</div>' +
-        '<div class="stat">+<b>' + s.coins + '</b> 🪙</div>' +
-        '<div class="sub">Total : <b>' + s.total + ' 🪙</b>' + (s.totalRank ? ' · ' + s.totalRank + (s.totalRank === 1 ? 'er' : 'e') + ' au classement' : '') + '</div>' +
+        '<div class="stat">+<b>' + s.coins + '</b> 💰</div>' +
+        '<div class="sub">Total : <b>' + s.total + ' 💰</b>' + (s.totalRank ? ' · ' + s.totalRank + (s.totalRank === 1 ? 'er' : 'e') + ' au classement' : '') + '</div>' +
         (s.last ? '<div class="sub">Dernier jeu terminé : place au podium !</div>' : '<div class="sub">Prochain mini-jeu dans quelques secondes…</div>') +
         (s.vip ? '<div style="height:16px"></div><button class="btn small" id="stop" style="--c:var(--red);max-width:240px">⏹ Arrêter la partie</button>' : '') +
         '</div>';
@@ -312,7 +312,7 @@
       app.innerHTML = '<div class="center" style="--c:var(--yellow)">' +
         '<div class="big-icon">' + medal + '</div>' +
         '<div class="h1 neon">' + (s.rank === 1 ? 'Victoire !' : s.rank + 'e place') + '</div>' +
-        '<div class="stat">Total : <b>' + s.total + ' 🪙</b></div>' +
+        '<div class="stat">Total : <b>' + s.total + ' 💰</b></div>' +
         (s.rank !== 1 && s.winner ? '<div class="sub">Bravo à ' + esc(s.winner) + ' !</div>' : '<div class="sub">Tu es le roi de la soirée 👑</div>') +
         (s.vip ? '<div style="height:16px"></div><button class="btn" id="again" style="--c:var(--pink)">🔁 Rejouer</button>' : '<div class="sub">Le chef 👑 peut relancer une partie.</div>') +
         '</div>';

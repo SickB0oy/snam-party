@@ -14,10 +14,10 @@
   );
 
   var game = SP.games.paint = {
-    id: 'paint', name: 'Guerre des couleurs', icon: '🎨', color: '#01ffc3', minPlayers: 2, teams: true,
-    rules: ['<b>Jeu en équipes !</b> La grille de la TV est aussi sur ton téléphone', 'Touche les cases pour les peindre à la couleur de ton équipe',
-      'Tu peux repeindre les cases adverses ! Au bout de ' + DURATION + ' s, l\'équipe qui a le plus de cases gagne'],
-    phoneRules: 'Touche un maximum de cases pour les peindre à ta couleur. Repeins celles de l\'autre équipe !',
+    id: 'paint', name: 'Guerre de territoire', icon: '🗺️', color: '#01ffc3', minPlayers: 2, teams: true,
+    rules: ['<b>Gang contre gang !</b> La carte de la ville est aussi sur ton téléphone', 'Touche les quartiers pour en prendre le contrôle',
+      'Tu peux voler les quartiers adverses ! Au bout de ' + DURATION + ' s, le gang qui contrôle le plus de quartiers gagne'],
+    phoneRules: 'Touche un maximum de quartiers pour les prendre. Vole ceux de l\'autre gang !',
 
     start: function (ctx) {
       var st = ctx.state;
@@ -35,7 +35,7 @@
       SP.$('.timer span').textContent = DURATION;
       ctx.screenAll(function (p) {
         var t = ctx.teamOf(p.id);
-        return { s: 'msg', icon: '🎨', title: t.name, text: 'Peins le maximum de cases en ' + t.name.replace('Équipe ', '').toLowerCase() + ' !', color: t.color };
+        return { s: 'msg', icon: '🗺️', title: t.name, text: 'Prends le contrôle d\'un max de quartiers !', color: t.color };
       });
       ctx.after(SP.T(1200), function () { SP.countdown(ctx, function () { go(ctx); }); });
     },
@@ -107,8 +107,8 @@
       t.ids.forEach(function (id) {
         var won = winner === t;
         scores[id] = (won ? 1000 : 0) + st.painted[id];
-        labels[id] = (won ? '🏆 ' : '') + c[k] + ' cases · ' + st.painted[id] + ' peintes par toi';
-        ctx.screen(id, { s: 'msg', icon: won ? '🏆' : (winner ? '😩' : '🤝'), title: won ? 'Victoire !' : (winner ? 'Perdu…' : 'Égalité'), text: c[k] + ' cases pour ton équipe', color: t.color });
+        labels[id] = (won ? '🏆 ' : '') + c[k] + ' quartiers · ' + st.painted[id] + ' pris par toi';
+        ctx.screen(id, { s: 'msg', icon: won ? '🏆' : (winner ? '😩' : '🤝'), title: won ? 'Victoire !' : (winner ? 'Perdu…' : 'Égalité'), text: c[k] + ' quartiers pour ton gang', color: t.color });
       });
     });
     ctx.after(SP.T(2500), function () { ctx.finish(scores, labels); });

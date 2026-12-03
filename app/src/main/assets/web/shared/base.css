@@ -1,4 +1,4 @@
-/* Snam Party — thème « Miami by night » (TV + téléphone) */
+/* Snam Party — thème « braquage » cinématique (TV + téléphone) */
 @font-face {
   font-family: "Montserrat";
   src: url("fonts/Montserrat.ttf") format("truetype");
@@ -21,103 +21,80 @@
   --pink: #ff3d8b;
   --cyan: #23d5c8;
   --purple: #8f5bff;
-  --yellow: #ffcf4a;
+  --yellow: #f2c14e;
   --orange: #ff8a3d;
-  --green: #48e08a;
-  --blue: #3d8bff;
+  --green: #3ee08f;
+  --blue: #4c8dff;
   --lime: #b6f05a;
-  --red: #ff4d5e;
-  --ink: #ffffff;
-  --navy: #0d0b14;
-  --night: #12081f;
-  --c: var(--pink);
+  --red: #ff3d5a;
+  --gold: #f2c14e;
+  --ink: #f3f3f7;
+  --navy: #07070c;
+  --night: #07070c;
+  --c: var(--red);
 }
 
 * { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0; height: 100%;
-  background: #12081f;
+  background: #07070c;
   color: var(--ink);
   font-family: "Montserrat", "Roboto", "Segoe UI", sans-serif;
   -webkit-tap-highlight-color: transparent;
   overflow: hidden;
 }
 
-/* ---------- Titres : condensés, blancs, contour noir, ombre décalée colorée ---------- */
-.title-font { font-family: "Anton", "Impact", sans-serif; font-weight: 400; font-style: normal; text-transform: uppercase; letter-spacing: .02em; }
+/* ---------- Titres : condensés, blancs, ombre douce ; l'accent vient de --c ---------- */
+.title-font { font-family: "Anton", "Impact", sans-serif; font-weight: 400; font-style: normal; text-transform: uppercase; letter-spacing: .03em; }
 .neon {
   color: #fff;
-  text-shadow:
-    .04em 0 0 #0d0b14, -.04em 0 0 #0d0b14, 0 .04em 0 #0d0b14, 0 -.04em 0 #0d0b14,
-    .03em .03em 0 #0d0b14, -.03em .03em 0 #0d0b14, .03em -.03em 0 #0d0b14, -.03em -.03em 0 #0d0b14,
-    .08em .08em 0 var(--c);
+  text-shadow: 0 .04em 0 rgba(0, 0, 0, .6), 0 0 .35em rgba(0, 0, 0, .75);
 }
 .neon-outline { color: #fff; }
 .flicker { display: inline-block; }
 
-/* ---------- Panneaux : noir translucide, filet blanc, ombre décalée colorée ---------- */
+/* ---------- Panneaux : verre fumé, filet fin, barre d'accent à gauche ---------- */
 .panel {
-  background: rgba(12, 10, 22, .86);
-  border: 2px solid rgba(255, 255, 255, .9);
-  border-radius: 6px;
-  box-shadow: 8px 8px 0 var(--c);
+  background: linear-gradient(180deg, rgba(18, 18, 28, .86), rgba(8, 8, 14, .9));
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-left: 5px solid var(--c);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
 }
 
-/* ---------- Décor : coucher de soleil sur l'océan, skyline, palmiers ---------- */
+/* ---------- Décor CSS (téléphone, ou TV sans 3D) ---------- */
 .bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
 .bg .sky {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, #160a2b 0%, #3a1450 26%, #8e2a6b 46%, #e8457a 58%, #ff8a4c 66%, #ffc067 70%, #2a1640 70.2%, #120a26 100%);
-}
-.bg .sun {
-  position: absolute; left: 50%; top: 70%; width: 30vmin; height: 30vmin; transform: translate(-50%, -62%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, #fff1b8, #ffcf4a 45%, #ff7a45 80%);
-  box-shadow: 0 0 80px rgba(255, 150, 80, .6);
-  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 62.1%);
-          mask-image: linear-gradient(180deg, #000 62%, transparent 62.1%);
-}
-.bg .cloud {
-  position: absolute; height: 1.6vmin; border-radius: 2vmin;
-  background: linear-gradient(90deg, transparent, rgba(255, 150, 170, .55), transparent);
-  animation: drift linear infinite;
-}
-.bg .cloud.c1 { top: 38%; width: 60vmin; left: 10%; animation-duration: 90s; }
-.bg .cloud.c2 { top: 47%; width: 40vmin; left: 50%; animation-duration: 120s; animation-delay: -60s; }
-.bg .cloud.c3 { top: 30%; width: 30vmin; left: 70%; animation-duration: 150s; animation-delay: -100s; opacity: .6; }
-@keyframes drift { from { transform: translateX(-60vw); } to { transform: translateX(60vw); } }
-.bg .skyline {
-  position: absolute; left: 0; right: 0; top: 56%; height: 14.2%;
-  background: #1a0d2e;
-  clip-path: polygon(0 100%, 0 70%, 3% 70%, 3% 45%, 6% 45%, 6% 60%, 9% 60%, 9% 30%, 11% 30%, 11% 18%, 12% 18%, 12% 30%, 14% 30%, 14% 55%, 18% 55%, 18% 40%, 21% 40%, 21% 65%,
-    58% 65%, 58% 38%, 61% 38%, 61% 20%, 63% 20%, 63% 8%, 64% 8%, 64% 20%, 66% 20%, 66% 42%, 69% 42%, 69% 28%, 72% 28%, 72% 50%, 76% 50%, 76% 35%, 79% 35%, 79% 60%, 83% 60%, 83% 48%, 86% 48%, 86% 72%, 100% 72%, 100% 100%);
-}
-.bg .sea {
-  position: absolute; left: 0; right: 0; top: 70.2%; bottom: 0;
   background:
-    repeating-linear-gradient(180deg, rgba(255, 160, 120, .22) 0 2px, transparent 2px 14px),
-    linear-gradient(180deg, #3a1a4f, #120a26 70%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent), linear-gradient(#000, #000);
+    radial-gradient(ellipse 60% 35% at 50% 72%, rgba(255, 61, 90, .28), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 15% 80%, rgba(35, 213, 200, .18), transparent 70%),
+    linear-gradient(180deg, #05050a 0%, #0e0c1e 55%, #1a1026 72%, #07070c 100%);
 }
-.bg .glow {
-  position: absolute; left: 50%; top: 70.2%; width: 26vmin; height: 30%; transform: translateX(-50%);
-  background: repeating-linear-gradient(180deg, rgba(255, 200, 120, .55) 0 3px, transparent 3px 12px);
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
-          mask-image: linear-gradient(180deg, #000, transparent 85%);
+.bg .skyline {
+  position: absolute; left: 0; right: 0; top: 52%; height: 22%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 200, 120, .16) 7px 10px),
+    #0b0a14;
+  clip-path: polygon(0 100%, 0 70%, 3% 70%, 3% 45%, 6% 45%, 6% 60%, 9% 60%, 9% 30%, 11% 30%, 11% 18%, 12% 18%, 12% 30%, 14% 30%, 14% 55%, 18% 55%, 18% 40%, 21% 40%, 21% 65%, 26% 65%, 26% 35%, 30% 35%, 30% 52%,
+    36% 52%, 36% 25%, 40% 25%, 40% 48%, 45% 48%, 45% 12%, 47% 12%, 47% 5%, 48% 5%, 48% 12%, 50% 12%, 50% 44%, 55% 44%, 55% 62%,
+    58% 62%, 58% 38%, 61% 38%, 61% 20%, 63% 20%, 63% 8%, 64% 8%, 64% 20%, 66% 20%, 66% 42%, 69% 42%, 69% 28%, 72% 28%, 72% 50%, 76% 50%, 76% 35%, 79% 35%, 79% 60%, 83% 60%, 83% 48%, 86% 48%, 86% 72%, 100% 72%, 100% 100%);
 }
-.bg .palm { position: absolute; bottom: -2%; width: 34vmin; height: 68vmin; background: url("palm.svg") no-repeat bottom / contain; }
-.bg .palm.p1 { left: -4vmin; }
-.bg .palm.p2 { left: 12vmin; height: 50vmin; width: 25vmin; transform: scaleX(-1); opacity: .95; }
-.bg .palm.p3 { right: -6vmin; transform: scaleX(-1); }
-.bg .dim { position: absolute; inset: 0; background: rgba(10, 6, 20, 0); transition: background .6s; }
-body.ingame .bg .dim { background: rgba(10, 6, 20, .55); }
+.bg .street {
+  position: absolute; left: 0; right: 0; top: 74%; bottom: 0;
+  background: linear-gradient(180deg, #0c0b16, #050508);
+}
+.bg canvas#scene3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bg .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .65) 100%); }
+.bg .dim { position: absolute; inset: 0; background: rgba(5, 5, 10, 0); transition: background .8s; }
+body.ingame .bg .dim { background: rgba(5, 5, 10, .5); }
 
 /* ---------- Avatars ---------- */
 .avatar {
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  border: 3px solid #fff;
-  background: radial-gradient(circle at 50% 35%, #3a2a55, #16101f 70%);
-  box-shadow: 0 0 0 4px var(--c), 4px 6px 0 4px rgba(0, 0, 0, .45);
+  border: 3px solid var(--c);
+  background: radial-gradient(circle at 50% 30%, #2a2a38, #0b0b12 75%);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .6), 0 8px 18px rgba(0, 0, 0, .6);
   line-height: 1;
 }

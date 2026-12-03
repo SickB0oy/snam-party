@@ -20,7 +20,7 @@
   );
 
   var game = SP.games.bomb = {
-    id: 'bomb', name: 'Bombe surprise', icon: '💣', color: '#ff2a6d', minPlayers: 2,
+    id: 'bomb', name: 'Colis piégé', icon: '📦', color: '#ff2a6d', minPlayers: 2,
     rules: ['Si la bombe arrive sur ton téléphone : tape dessus le nombre de fois indiqué', 'Elle part alors chez un autre joueur au hasard',
       'Celui qui l\'a quand elle explose perd la manche · ' + ROUNDS + ' manches'],
     phoneRules: 'Si tu reçois la bombe, tape dessus vite pour la refiler à quelqu\'un d\'autre !',
