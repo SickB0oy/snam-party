@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.snam.party'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.snam.party'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    // Clé de signature fixe : l'APK peut être mis à jour sans désinstaller l'ancienne version.
+    signingConfigs {
+        snam {
+            storeFile file('snam-debug.keystore')
+            storePassword 'snamparty'
+            keyAlias 'snam'
+            keyPassword 'snamparty'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.snam
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.snam
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

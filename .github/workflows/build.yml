@@ -1,0 +1,47 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compiler l'APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/snam-party.apk
+
+      - name: Envoyer l'APK (onglet Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: snam-party-apk
+          path: dist/snam-party.apk
+
+      - name: Publier la release "latest"
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest dist/snam-party.apk \
+            --title "Snam Party (dernière version)" \
+            --notes "APK compilé automatiquement depuis le commit ${GITHUB_SHA::7}. Télécharge snam-party.apk et installe-le sur ta TV Android." \
+            --target "$GITHUB_SHA" --prerelease
