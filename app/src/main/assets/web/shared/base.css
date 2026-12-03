@@ -1,4 +1,4 @@
-/* Snam Party — thème cartoon « soirée jeux » commun (TV + téléphone) */
+/* Snam Party — thème « Miami by night » (TV + téléphone) */
 @font-face {
   font-family: "Montserrat";
   src: url("fonts/Montserrat.ttf") format("truetype");
@@ -11,113 +11,113 @@
   font-weight: 100 900;
   font-style: italic;
 }
+@font-face {
+  font-family: "Anton";
+  src: url("fonts/Anton.ttf") format("truetype");
+  font-weight: 400;
+}
 
 :root {
-  /* Couleurs (les anciens noms sont gardés pour les jeux) */
-  --pink: #ff5fa2;
-  --cyan: #2ec5ff;
-  --purple: #9b6bff;
-  --yellow: #ffd23f;
-  --orange: #ff9a3c;
-  --green: #3ddc84;
+  --pink: #ff3d8b;
+  --cyan: #23d5c8;
+  --purple: #8f5bff;
+  --yellow: #ffcf4a;
+  --orange: #ff8a3d;
+  --green: #48e08a;
   --blue: #3d8bff;
-  --lime: #9be15d;
+  --lime: #b6f05a;
   --red: #ff4d5e;
   --ink: #ffffff;
-  --navy: #1e2a5a;
-  --panel: #2c43b8;
-  --panel2: #22349a;
-  --night: #3fb6ff;
+  --navy: #0d0b14;
+  --night: #12081f;
   --c: var(--pink);
 }
 
 * { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0; height: 100%;
-  background: #3fb6ff;
+  background: #12081f;
   color: var(--ink);
   font-family: "Montserrat", "Roboto", "Segoe UI", sans-serif;
   -webkit-tap-highlight-color: transparent;
   overflow: hidden;
 }
 
-/* ---------- Titres cartoon : blanc, contour coloré, ombre portée ---------- */
+/* ---------- Titres : condensés, blancs, contour noir, ombre décalée colorée ---------- */
+.title-font { font-family: "Anton", "Impact", sans-serif; font-weight: 400; font-style: normal; text-transform: uppercase; letter-spacing: .02em; }
 .neon {
   color: #fff;
   text-shadow:
-    .05em 0 0 var(--c), -.05em 0 0 var(--c), 0 .05em 0 var(--c), 0 -.05em 0 var(--c),
-    .035em .035em 0 var(--c), -.035em .035em 0 var(--c), .035em -.035em 0 var(--c), -.035em -.035em 0 var(--c),
-    0 .12em 0 var(--navy);
+    .04em 0 0 #0d0b14, -.04em 0 0 #0d0b14, 0 .04em 0 #0d0b14, 0 -.04em 0 #0d0b14,
+    .03em .03em 0 #0d0b14, -.03em .03em 0 #0d0b14, .03em -.03em 0 #0d0b14, -.03em -.03em 0 #0d0b14,
+    .08em .08em 0 var(--c);
 }
 .neon-outline { color: #fff; }
-.flicker { animation: wobble 3s ease-in-out infinite; display: inline-block; }
-@keyframes wobble { 0%, 100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.04); } }
-.title-font { font-style: normal; font-weight: 900; letter-spacing: .02em; text-transform: uppercase; }
+.flicker { display: inline-block; }
 
-/* ---------- Panneaux : bleu roi, bord blanc épais, anneau coloré ---------- */
+/* ---------- Panneaux : noir translucide, filet blanc, ombre décalée colorée ---------- */
 .panel {
-  background: linear-gradient(180deg, var(--panel), var(--panel2));
-  border: 5px solid #fff;
-  border-radius: 28px;
-  box-shadow: 0 0 0 5px var(--c), 0 12px 0 5px rgba(20, 25, 70, .35);
+  background: rgba(12, 10, 22, .86);
+  border: 2px solid rgba(255, 255, 255, .9);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 var(--c);
 }
 
-/* ---------- Décor : ciel, soleil, nuages, collines ---------- */
+/* ---------- Décor : coucher de soleil sur l'océan, skyline, palmiers ---------- */
 .bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-.bg .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #2aa7ff 0%, #6fd0ff 50%, #c9f1ff 72%); }
+.bg .sky {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #160a2b 0%, #3a1450 26%, #8e2a6b 46%, #e8457a 58%, #ff8a4c 66%, #ffc067 70%, #2a1640 70.2%, #120a26 100%);
+}
 .bg .sun {
-  position: absolute; right: 7%; top: 6%; width: 16vmin; height: 16vmin; border-radius: 50%;
-  background: radial-gradient(circle at 40% 38%, #fff6b0, #ffd23f 55%, #ffb21f);
-  box-shadow: 0 0 0 1.2vmin rgba(255, 230, 120, .45), 0 0 0 2.6vmin rgba(255, 230, 120, .22);
-}
-.bg .rays {
-  position: absolute; right: calc(7% + 8vmin); top: calc(6% + 8vmin); width: 60vmin; height: 60vmin; margin: -30vmin -30vmin 0 0;
-  background: repeating-conic-gradient(rgba(255,255,255,.16) 0 10deg, transparent 10deg 20deg);
+  position: absolute; left: 50%; top: 70%; width: 30vmin; height: 30vmin; transform: translate(-50%, -62%);
   border-radius: 50%;
-  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%);
-          mask-image: radial-gradient(circle, #000 20%, transparent 70%);
-  animation: spin 40s linear infinite;
+  background: radial-gradient(circle at 50% 45%, #fff1b8, #ffcf4a 45%, #ff7a45 80%);
+  box-shadow: 0 0 80px rgba(255, 150, 80, .6);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 62.1%);
+          mask-image: linear-gradient(180deg, #000 62%, transparent 62.1%);
 }
-@keyframes spin { to { transform: rotate(360deg); } }
 .bg .cloud {
-  position: absolute; width: 22vmin; height: 7vmin; border-radius: 7vmin; background: #fff;
-  box-shadow: 0 .8vmin 0 rgba(30, 42, 90, .12);
+  position: absolute; height: 1.6vmin; border-radius: 2vmin;
+  background: linear-gradient(90deg, transparent, rgba(255, 150, 170, .55), transparent);
   animation: drift linear infinite;
 }
-.bg .cloud::before, .bg .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
-.bg .cloud::before { width: 9vmin; height: 9vmin; left: 3vmin; top: -4.5vmin; }
-.bg .cloud::after { width: 12vmin; height: 12vmin; left: 8vmin; top: -6.5vmin; }
-.bg .cloud.c1 { top: 12%; left: -25%; animation-duration: 70s; }
-.bg .cloud.c2 { top: 26%; left: -25%; animation-duration: 95s; animation-delay: -40s; transform: scale(.7); }
-.bg .cloud.c3 { top: 6%; left: -25%; animation-duration: 120s; animation-delay: -85s; transform: scale(.55); opacity: .9; }
-@keyframes drift { from { left: -30%; } to { left: 110%; } }
-.bg .hills-back {
-  position: absolute; left: -10%; right: -10%; top: 56%; bottom: 0;
+.bg .cloud.c1 { top: 38%; width: 60vmin; left: 10%; animation-duration: 90s; }
+.bg .cloud.c2 { top: 47%; width: 40vmin; left: 50%; animation-duration: 120s; animation-delay: -60s; }
+.bg .cloud.c3 { top: 30%; width: 30vmin; left: 70%; animation-duration: 150s; animation-delay: -100s; opacity: .6; }
+@keyframes drift { from { transform: translateX(-60vw); } to { transform: translateX(60vw); } }
+.bg .skyline {
+  position: absolute; left: 0; right: 0; top: 56%; height: 14.2%;
+  background: #1a0d2e;
+  clip-path: polygon(0 100%, 0 70%, 3% 70%, 3% 45%, 6% 45%, 6% 60%, 9% 60%, 9% 30%, 11% 30%, 11% 18%, 12% 18%, 12% 30%, 14% 30%, 14% 55%, 18% 55%, 18% 40%, 21% 40%, 21% 65%,
+    58% 65%, 58% 38%, 61% 38%, 61% 20%, 63% 20%, 63% 8%, 64% 8%, 64% 20%, 66% 20%, 66% 42%, 69% 42%, 69% 28%, 72% 28%, 72% 50%, 76% 50%, 76% 35%, 79% 35%, 79% 60%, 83% 60%, 83% 48%, 86% 48%, 86% 72%, 100% 72%, 100% 100%);
+}
+.bg .sea {
+  position: absolute; left: 0; right: 0; top: 70.2%; bottom: 0;
   background:
-    radial-gradient(ellipse 22% 60% at 15% 100%, #7fdc6a 98%, transparent 100%),
-    radial-gradient(ellipse 26% 75% at 48% 100%, #7fdc6a 98%, transparent 100%),
-    radial-gradient(ellipse 22% 55% at 82% 100%, #7fdc6a 98%, transparent 100%);
+    repeating-linear-gradient(180deg, rgba(255, 160, 120, .22) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, #3a1a4f, #120a26 70%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent), linear-gradient(#000, #000);
 }
-.bg .hills-front {
-  position: absolute; left: -10%; right: -10%; top: 68%; bottom: 0;
-  background:
-    radial-gradient(ellipse 30% 70% at 28% 100%, #4cc552 98%, transparent 100%),
-    radial-gradient(ellipse 34% 80% at 75% 100%, #4cc552 98%, transparent 100%);
+.bg .glow {
+  position: absolute; left: 50%; top: 70.2%; width: 26vmin; height: 30%; transform: translateX(-50%);
+  background: repeating-linear-gradient(180deg, rgba(255, 200, 120, .55) 0 3px, transparent 3px 12px);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+          mask-image: linear-gradient(180deg, #000, transparent 85%);
 }
-.bg .ground {
-  position: absolute; left: 0; right: 0; top: 86%; bottom: 0;
-  background: repeating-linear-gradient(90deg, #39b244 0 60px, #33a63e 60px 120px);
-  border-top: 6px solid #2a8f35;
-}
-.bg .dim { position: absolute; inset: 0; background: rgba(20, 30, 90, 0); transition: background .6s; }
-body.ingame .bg .dim { background: rgba(20, 30, 90, .35); }
+.bg .palm { position: absolute; bottom: -2%; width: 34vmin; height: 68vmin; background: url("palm.svg") no-repeat bottom / contain; }
+.bg .palm.p1 { left: -4vmin; }
+.bg .palm.p2 { left: 12vmin; height: 50vmin; width: 25vmin; transform: scaleX(-1); opacity: .95; }
+.bg .palm.p3 { right: -6vmin; transform: scaleX(-1); }
+.bg .dim { position: absolute; inset: 0; background: rgba(10, 6, 20, 0); transition: background .6s; }
+body.ingame .bg .dim { background: rgba(10, 6, 20, .55); }
 
-/* ---------- Avatars : bord blanc, anneau couleur du joueur ---------- */
+/* ---------- Avatars ---------- */
 .avatar {
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%;
-  border: 4px solid #fff;
-  background: radial-gradient(circle at 50% 35%, #ffffff, #e9f1ff 60%, #c9d8ff);
-  box-shadow: 0 0 0 4px var(--c), 0 6px 0 4px rgba(20, 25, 70, .3);
+  border: 3px solid #fff;
+  background: radial-gradient(circle at 50% 35%, #3a2a55, #16101f 70%);
+  box-shadow: 0 0 0 4px var(--c), 4px 6px 0 4px rgba(0, 0, 0, .45);
   line-height: 1;
 }

@@ -77,13 +77,13 @@
     g.clearRect(0, 0, W, H);
     var groundY = 620;
     // sol néon
-    g.strokeStyle = 'rgba(30,42,90,.45)'; g.lineWidth = 6; g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(30,42,90,.45)'; g.lineWidth = 4; g.shadowBlur = 0;
     g.beginPath(); g.moveTo(80, groundY + 8); g.lineTo(W - 80, groundY + 8); g.stroke();
     var a = now < st.t0 ? 0 : ropeAngle(st, now);
     var y = 330 - Math.cos(a) * 300; // en haut (30) → en bas (630)
     var depth = Math.sin(a); // >0 : devant les joueurs
     function rope() {
-      g.strokeStyle = '#ff4d5e'; g.lineWidth = 12; g.shadowColor = 'rgba(30,42,90,.4)'; g.shadowBlur = 0;
+      g.strokeStyle = '#ff3d8b'; g.lineWidth = 12; g.shadowColor = 'rgba(30,42,90,.4)'; g.shadowBlur = 0;
       g.beginPath(); g.moveTo(90, 330); g.quadraticCurveTo(W / 2, 2 * y - 330, W - 90, 330); g.stroke();
       g.shadowBlur = 0;
     }
@@ -100,7 +100,7 @@
       var x = st.pos[id];
       g.globalAlpha = out ? 0.2 : 1;
       g.beginPath(); g.arc(x, groundY - 60 - h, 56, 0, Math.PI * 2);
-      g.fillStyle = '#ffffff'; g.fill();
+      g.fillStyle = '#1b1230'; g.fill();
       g.lineWidth = 9; g.strokeStyle = p.color; g.stroke();
       g.font = '62px sans-serif'; g.fillStyle = '#fff'; g.fillText(p.avatar, x, groundY - 56 - h);
       g.font = '900 30px Montserrat, sans-serif'; g.lineWidth = 6; g.strokeStyle = '#1e2a5a'; g.strokeText(p.name, x, groundY + 50); g.fillStyle = p.color; g.fillText(p.name, x, groundY + 50);
@@ -108,7 +108,7 @@
     });
     if (depth >= 0) rope();
     if (now < st.t0) {
-      g.font = '900 90px Montserrat, sans-serif'; g.fillStyle = '#fff'; g.shadowColor = '#1e2a5a'; g.shadowBlur = 0; g.lineWidth = 10; g.strokeStyle = '#1e2a5a'; g.strokeText('PRÊTS…', W / 2, 200);
+      g.font = '110px Anton, Impact, sans-serif'; g.fillStyle = '#fff'; g.shadowColor = '#1e2a5a'; g.shadowBlur = 0; g.lineWidth = 10; g.strokeStyle = '#1e2a5a'; g.strokeText('PRÊTS…', W / 2, 200);
       g.fillText('PRÊTS…', W / 2, 200); g.shadowBlur = 0;
     }
   }

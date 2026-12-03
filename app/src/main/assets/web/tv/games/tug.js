@@ -7,7 +7,7 @@
   SP.style(
     '.tug{position:absolute;inset:0}' +
     '.tug .field{position:absolute;left:60px;right:60px;top:300px;height:400px}' +
-    '.tug .zone{position:absolute;top:0;bottom:0;width:6px;background:var(--c);box-shadow:0 0 0 4px var(--c), 0 8px 0 4px rgba(20,25,70,.3)}' +
+    '.tug .zone{position:absolute;top:0;bottom:0;width:6px;background:var(--c);box-shadow:6px 6px 0 var(--c)}' +
     '.tug .mid{position:absolute;left:50%;top:-20px;bottom:-20px;width:4px;margin-left:-2px;background:repeating-linear-gradient(180deg,#fff 0 14px,transparent 14px 28px);opacity:.6}' +
     '.tug .rope{position:absolute;left:0;right:0;top:190px;height:16px;transition:transform .15s linear}' +
     '.tug .rope .line{position:absolute;left:180px;right:180px;top:0;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,#ffe45e 0 22px,#ff9e3d 22px 44px);box-shadow:0 0 18px #ffe45e}' +

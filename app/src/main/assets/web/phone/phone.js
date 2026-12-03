@@ -238,7 +238,7 @@
     // ---------------------------------------------------- Guerre des couleurs
     paint: function (s) {
       var cells = s.cells.split('');
-      var html = '<div class="qhead" style="color:' + s.colors[s.mine] + '">Peins en ' + (s.mine === 'A' ? 'ROUGE' : 'BLEU') + ' !</div>' +
+      var html = '<div class="qhead" style="color:' + s.colors[s.mine] + '">' + esc(s.teamName || '') + ' : peins !</div>' +
         '<div class="pgrid" style="grid-template-columns:repeat(' + s.cols + ',1fr)">';
       for (var i = 0; i < cells.length; i++) html += '<div class="pcell" data-i="' + i + '"></div>';
       app.innerHTML = html + '</div><div class="pscore"></div>';

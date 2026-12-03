@@ -1,6 +1,6 @@
 # 🎉 Snam Party
 
-Party game façon « soirée jeux » pour **Android TV** : la TV affiche le jeu, et chaque joueur utilise **son téléphone comme manette**, sans rien installer.
+Party game ambiance « Miami by night » pour **Android TV** : la TV affiche le jeu, et chaque joueur utilise **son téléphone comme manette**, sans rien installer.
 
 ## Mini-jeux
 
@@ -72,4 +72,4 @@ tools/run-dev.sh        # Java 8+ requis
 Ouvre ensuite `http://localhost:8080/tv/` (ajoute `?fast` pour accélérer les minuteurs), et la manette sur `http://localhost:8080/phone/`.
 Pour un test automatique, avec 3 téléphones simulés : `python3 tools/e2e_test.py` (nécessite Playwright).
 
-Police : Montserrat (SIL Open Font License). QR code : bibliothèque de Kazuhiko Arase (licence MIT).
+Polices : Montserrat et Anton (SIL Open Font License). QR code : bibliothèque de Kazuhiko Arase (licence MIT).

@@ -6,7 +6,7 @@
   SP.style(
     '.paint{position:absolute;inset:0}' +
     '.paint .grid{position:absolute;left:50%;top:150px;width:1360px;margin-left:-680px;display:grid;grid-template-columns:repeat(' + COLS + ',1fr);gap:12px}' +
-    '.paint .cell{height:140px;border-radius:16px;background:rgba(44,67,184,.8);border:3px solid rgba(255,255,255,.12);transition:background .15s,box-shadow .15s}' +
+    '.paint .cell{height:140px;border-radius:16px;background:rgba(12,10,22,.8);border:3px solid rgba(255,255,255,.12);transition:background .15s,box-shadow .15s}' +
     '.paint .cell.A{background:var(--a);box-shadow:0 0 18px var(--a)}' +
     '.paint .cell.B{background:var(--b);box-shadow:0 0 18px var(--b)}' +
     '.paint .score{position:absolute;top:30px;font-size:64px;font-weight:900}' +
@@ -76,7 +76,7 @@
     var A = ctx.teams[0], B = ctx.teams[1];
     ctx.screenAll(function (p) {
       var mine = ctx.teamOf(p.id) === A ? 'A' : 'B';
-      return { s: 'paint', cols: COLS, rows: ROWS, mine: mine, colors: { A: A.color, B: B.color }, cells: st.cells.join('') };
+      return { s: 'paint', cols: COLS, rows: ROWS, mine: mine, teamName: ctx.teamOf(p.id).name, colors: { A: A.color, B: B.color }, cells: st.cells.join('') };
     });
     // Diffusion régulière de la grille aux téléphones
     ctx.every(250, function () {

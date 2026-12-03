@@ -1,18 +1,18 @@
 import base64, sys
 from playwright.sync_api import sync_playwright
 music = open("tools/music/music.js").read()
-DUR = float(sys.argv[1]) if len(sys.argv) > 1 else 75
+DUR = float(sys.argv[1]) if len(sys.argv) > 1 else 72
 js = """
 async (dur) => {
   const sr = 44100;
   const ac = new OfflineAudioContext(2, Math.floor(sr*dur), sr);
   const out = ac.createGain(); out.gain.value = 0.6; out.connect(ac.destination);
-  const m = SPMusic.create(ac, out);
+  const m = SPMusic.create(ac, out, { startBar: 47 });
   m.setMood('lobby');
   m.scheduleUntil(dur);
   const buf = await ac.startRendering();
   const BAR = 60/SPMusic.BPM*4;
-  const a = Math.round(48*BAR*sr), b = Math.round(88*BAR*sr);
+  const a = Math.round(1*BAR*sr), b = Math.round(41*BAR*sr);  // mesures 48 à 88 : boucle sans couture
   const L = buf.getChannelData(0).subarray(a,b), R = buf.getChannelData(1).subarray(a,b);
   let peak = 0, sum = 0;
   for (let i=0;i<L.length;i++){ const v=Math.max(Math.abs(L[i]),Math.abs(R[i])); if(v>peak)peak=v; sum+=L[i]*L[i]; }

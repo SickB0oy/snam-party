@@ -11,7 +11,7 @@
     '.robot .bot .face{position:absolute;left:200px;top:40px;font-size:200px;line-height:1}' +
     '.robot .flag{position:absolute;top:120px;width:200px;height:260px;transform-origin:50% 100%;transition:transform .18s}' +
     '.robot .flag .pole{position:absolute;left:96px;bottom:0;width:8px;height:240px;background:#ddd}' +
-    '.robot .flag .cloth{position:absolute;left:104px;top:20px;width:110px;height:80px;background:var(--c);box-shadow:0 0 0 4px var(--c), 0 8px 0 4px rgba(20,25,70,.3)}' +
+    '.robot .flag .cloth{position:absolute;left:104px;top:20px;width:110px;height:80px;background:var(--c);box-shadow:6px 6px 0 var(--c)}' +
     '.robot .flag.L{left:0;transform:rotate(-55deg)}.robot .flag.R{right:0;transform:rotate(55deg)}' +
     '.robot .flag.up{transform:rotate(0)}' +
     '.robot .order{position:absolute;left:0;right:0;top:620px;text-align:center;font-size:96px}' +
